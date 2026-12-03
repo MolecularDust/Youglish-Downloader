@@ -14,6 +14,11 @@ JOBS="$(sysctl -n hw.ncpu)"
 PREFIX="$WORK/prefix"
 SRC="$WORK/src"
 mkdir -p "$SRC" "$PREFIX" "$WORK/sources" "$WORK/out"
+FFMPEG_DETECTION=()
+# Intel hosted runners have Homebrew libraries in /usr/local, a default compiler search path.
+if [ "$(uname -m)" = x86_64 ]; then
+  FFMPEG_DETECTION+=(--disable-autodetect)
+fi
 
 # name, repository, pinned commit
 PINS=(
@@ -60,6 +65,7 @@ cmake --build "$WORK/build-aom" -j"$JOBS" >/dev/null && cmake --install "$WORK/b
 # FFmpeg 9.0.2 (LGPLv2.1+, GPLv2+ with the GPL encoders below, so version 3 applies): ffmpeg and ffprobe only.
 (cd "$WORK" && rm -rf build-ffmpeg && mkdir build-ffmpeg && cd build-ffmpeg && \
   "$SRC/ffmpeg/configure" --prefix="$PREFIX" --pkg-config-flags=--static \
+    ${FFMPEG_DETECTION[@]+"${FFMPEG_DETECTION[@]}"} \
     --enable-gpl --enable-version3 --enable-static --disable-shared \
     --disable-doc --disable-debug --disable-ffplay \
     --enable-securetransport \
