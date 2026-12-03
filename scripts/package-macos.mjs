@@ -10,8 +10,9 @@ import {
 } from "node:fs";
 import { resolve, join } from "node:path";
 import { createHash } from "node:crypto";
-if (process.platform !== "darwin" || process.arch !== "arm64")
-  throw Error("This packaging workflow currently targets macOS Apple Silicon.");
+if (process.platform !== "darwin" || !["arm64", "x64"].includes(process.arch))
+  throw Error("Packaging requires macOS on Apple Silicon or Intel.");
+const arch = process.arch === "arm64" ? "aarch64" : "x86_64";
 function run(cmd, args, options = {}) {
   const r = spawnSync(cmd, args, { stdio: "inherit", ...options });
   if (r.status !== 0) throw Error(`${cmd} failed (${r.status})`);
@@ -103,7 +104,7 @@ run("codesign", [
 ]);
 symlinkSync("/Applications", join(staging, "Applications"));
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-const imageName = `YouGlish-Downloader_${version}_aarch64.dmg`;
+const imageName = `YouGlish-Downloader_${version}_${arch}.dmg`;
 const image = join(temporary, imageName);
 run("hdiutil", [
   "create",
@@ -121,7 +122,7 @@ mkdirSync(destination, { recursive: true });
 const finalImage = join(destination, imageName);
 renameSync(image, finalImage);
 const hashes = {
-  target: "aarch64-apple-darwin",
+  target: `${arch}-apple-darwin`,
   signing: "ad-hoc hardened runtime",
   libraryValidationException: "yt-dlp only; user-approved",
   deno: "JIT disabled",
