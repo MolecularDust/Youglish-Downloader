@@ -631,19 +631,15 @@ fn download(
             let choice = rfd::MessageDialog::new()
                 .set_title("File already exists")
                 .set_description(format!(
-                    "“{}” already exists in this folder. Replace it or keep both files?",
+                    "“{}” already exists in this folder. Select Yes to replace it, No to keep both files, or Cancel to discard the new clip.",
                     output_name.to_string_lossy()
                 ))
                 .set_level(rfd::MessageLevel::Warning)
-                .set_buttons(rfd::MessageButtons::YesNoCancelCustom(
-                    "Overwrite".into(),
-                    "Save as New".into(),
-                    "Cancel".into(),
-                ))
+                .set_buttons(rfd::MessageButtons::YesNoCancel)
                 .show();
             match choice {
-                rfd::MessageDialogResult::Custom(value) if value == "Overwrite" => overwrite = true,
-                rfd::MessageDialogResult::Custom(value) if value == "Save as New" => {}
+                rfd::MessageDialogResult::Yes => overwrite = true,
+                rfd::MessageDialogResult::No => {}
                 _ => {
                     update(&app, &jobs, &id, |j| {
                         j.state = "canceled".into();

@@ -65,6 +65,9 @@ pub fn retrieve(
         "--dump-single-json",
         "--no-simulate",
         "--skip-download",
+        // yt-dlp still selects a media format with --skip-download. Let it write captions
+        // when there are no usable media formats, while keeping download selection strict.
+        "--ignore-no-formats-error",
         "--write-subs",
         "--write-auto-subs",
         "--sub-format",

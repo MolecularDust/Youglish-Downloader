@@ -76,7 +76,7 @@ Windows resolves `.exe` media tools next to the app, bundled certificates under 
 npm run package:windows-installer
 ```
 
-This creates `dist-installer/YouGlish-Downloader-Setup_0.1.0_x64.exe` (on x64) or `dist-installer/YouGlish-Downloader-Setup_0.1.0_arm64.exe` (on ARM64). The setup asks the user to choose one of two options:
+This creates `dist-installer/YouGlish-Downloader-Setup_0.3.1_x64.exe` (on x64) or `dist-installer/YouGlish-Downloader-Setup_0.3.1_arm64.exe` (on ARM64). The setup asks the user to choose one of two options:
 
 - **Install normally:** installs to `%LOCALAPPDATA%\Programs\YouGlish Downloader` with a Start menu shortcut and an entry in Apps & features. No administrator rights are needed. Uninstalling removes the program but not the user's settings and caches in AppData.
 - **Portable:** copies the program into `Documents\YouGlish Downloader Portable` (or a folder the user chooses). It writes `portable.marker`, so settings and caches stay beside the program. Nothing is added to the Start menu or registry.
