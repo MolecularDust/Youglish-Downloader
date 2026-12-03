@@ -2,20 +2,20 @@
   {
     "name": "yt-dlp",
     "target": "aarch64-pc-windows-msvc",
-    "sha256": "0066dbac3c124028e2dcae2a197fccee33cd91f456313d24f7af89fd54590e98",
-    "version": "2026.10.26"
+    "sha256": "9bb324203d02970b70dab6c9f6a48bd5ff185db7859d562cdacd1dc655ccb72a",
+    "version": "2026.11.23"
   },
   {
     "name": "ffmpeg",
     "target": "aarch64-pc-windows-msvc",
-    "sha256": "8d873836e9438f64acc6bcd0936e664696876211e1e57cfa333c981928cf4052",
-    "version": "ffmpeg version N-128959-g4dbee3b241-20261116 Copyright (c) 2000-2026 the FFmpeg developers"
+    "sha256": "371b16552242bb523e979ce7e83d0b9524a6db0204582c954dc1d4339f780f48",
+    "version": "ffmpeg version N-129461-ga2c031c450-20261202 Copyright (c) 2000-2026 the FFmpeg developers"
   },
   {
     "name": "ffprobe",
     "target": "aarch64-pc-windows-msvc",
-    "sha256": "534b30016450a2a4363a738fa9d33719d5c91b1153adc6b6536bbe99e8a97855",
-    "version": "ffprobe version N-128959-g4dbee3b241-20261116 Copyright (c) 2007-2026 the FFmpeg developers"
+    "sha256": "042c5dfbab6a6e09d81a0c874668e69e8caee1fb0f732b40f0c022cc9acbf30b",
+    "version": "ffprobe version N-129461-ga2c031c450-20261202 Copyright (c) 2007-2026 the FFmpeg developers"
   },
   {
     "name": "deno",

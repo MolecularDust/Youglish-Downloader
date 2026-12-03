@@ -60,7 +60,7 @@ Isang desktop fork ng TubeCutter para sa manu-manong paghahanap ng mga halimbawa
 ## Pag-download
 
 - **Windows:** [I-download ang pinakabagong release](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Pumili ng regular na install o portable na kopya.
-- **macOS (Apple silicon):** [I-download ang macOS release](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos).
+- **macOS (Apple silicon):** [I-download ang macOS release](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
 ## I-set up ang access sa YouTube
 

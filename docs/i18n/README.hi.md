@@ -60,7 +60,7 @@
 ## डाउनलोड
 
 - **Windows:** [नवीनतम रिलीज़ डाउनलोड करें](https://github.com/MolecularDust/Youglish-Downloader/releases/latest)। नियमित इंस्टॉल या पोर्टेबल प्रति चुनें।
-- **macOS (Apple silicon):** [macOS रिलीज़ डाउनलोड करें](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos)।
+- **macOS (Apple silicon):** [macOS रिलीज़ डाउनलोड करें](https://github.com/MolecularDust/Youglish-Downloader/releases/latest)।
 
 ## YouTube पहुँच सेट करें
 

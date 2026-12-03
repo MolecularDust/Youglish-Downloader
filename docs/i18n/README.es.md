@@ -60,7 +60,7 @@ Una versión de escritorio de TubeCutter para buscar manualmente ejemplos de hab
 ## Descarga
 
 - **Windows:** [Descarga la última versión](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Elige una instalación normal o una copia portátil.
-- **macOS (Apple silicon):** [Descarga la versión para macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos).
+- **macOS (Apple silicon):** [Descarga la versión para macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
 ## Configura el acceso a YouTube
 

@@ -60,7 +60,7 @@
 ## 다운로드
 
 - **Windows:** [최신 릴리스 다운로드](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). 일반 설치 또는 포터블 복사본을 선택하세요.
-- **macOS (Apple silicon):** [macOS 릴리스 다운로드](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos).
+- **macOS (Apple silicon):** [macOS 릴리스 다운로드](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
 ## YouTube 접근 설정
 
