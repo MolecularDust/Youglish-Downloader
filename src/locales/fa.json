@@ -30,6 +30,7 @@
   "Browser cookies are unavailable. Check the browser installation, browser permissions, and cookie store (close the browser first on Windows; Chromium encryption may require importing a Netscape cookies file); alternatively import a Netscape cookies file.": "کوکی‌های مرورگر در دسترس نیستند. نصب مرورگر، مجوزهای آن و محل ذخیرهٔ کوکی را بررسی کنید (در Windows ابتدا مرورگر را ببندید؛ رمزگذاری Chromium ممکن است نیاز به درون‌ریزی فایل کوکی Netscape داشته باشد)؛ یا یک فایل کوکی Netscape درون‌ریزی کنید.",
   "Browser preview: open the desktop app for subtitle matching and downloads.": "پیش‌نمایش مرورگر: برای تطبیق زیرنویس و دانلود، برنامهٔ دسکتاپ را باز کنید.",
   "Browser session": "نشست مرورگر",
+  "Bundled subtitle networking support is missing. Reinstall the app.": "پشتیبانی شبکهٔ زیرنویس همراه برنامه موجود نیست. برنامه را دوباره نصب کنید.",
   "Canada": "کانادا",
   "Cancel": "لغو",
   "Canceled. Partial download files deleted.": "لغو شد. فایل‌های دانلود ناقص حذف شدند.",
@@ -145,6 +146,7 @@
   "Padding in seconds": "حاشیه به ثانیه",
   "Palestine": "فلسطین",
   "Pause": "توقف موقت",
+  "Play in app window ↗": "پخش در پنجرهٔ برنامه ↗",
   "Playhead": "نشانگر پخش",
   "Portable application directory is not writable. Move the entire folder to a writable directory.": "پوشهٔ برنامهٔ همراه قابل نوشتن نیست. کل پوشه را به مسیری که قابل نوشتن باشد منتقل کنید.",
   "Portugal": "پرتغال",
@@ -189,6 +191,7 @@
   "The browser cookie database could not be accessed. Close the browser and check its profile permissions.": "دسترسی به پایگاه دادهٔ کوکی مرورگر ممکن نبود. مرورگر را ببندید و مجوزهای نمایهٔ آن را بررسی کنید.",
   "The download worker hit an internal error. Retry the download.": "فرایند دانلود با یک خطای داخلی روبه‌رو شد. دانلود را دوباره امتحان کنید.",
   "The exact requested format is unavailable. Choose a format listed by Analyze; no lower quality was substituted.": "قالب دقیقاً درخواستی در دسترس نیست. یکی از قالب‌های فهرست‌شده در تحلیل را انتخاب کنید؛ کیفیت پایین‌تری جایگزین نشد.",
+  "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.": "نشانی سرور رسانه قابل شناسایی نبود. تنظیمات DNS، VPN و پراکسی را بررسی کنید.",
   "The media server certificate could not be verified. Check the bundled certificate store and network trust settings. Certificate verification was not bypassed.": "گواهی سرور رسانه تأیید نشد. مخزن گواهی همراه و تنظیمات اعتماد شبکه را بررسی کنید. بررسی گواهی دور زده نشد.",
   "The owner does not allow this video to be embedded. Downloads may still be available.": "صاحب این ویدیو جاسازی آن را مجاز نکرده است. دانلودها ممکن است همچنان در دسترس باشند.",
   "The secure network connection closed unexpectedly. Try again later; certificate checks remain enabled.": "اتصال امن شبکه ناگهان بسته شد. بعداً دوباره امتحان کنید؛ بررسی گواهی‌ها همچنان فعال است.",
@@ -243,6 +246,5 @@
   "← Back to YouGlish results": "← بازگشت به نتایج YouGlish",
   "■ Stop": "■ توقف",
   "▶ Preview selection": "◀ پیش‌نمایش انتخاب",
-  "＋ Add to Download Queue": "＋ افزودن به صف دانلود",
-  "Play in app window ↗": "پخش در پنجرهٔ برنامه ↗"
+  "＋ Add to Download Queue": "＋ افزودن به صف دانلود"
 }

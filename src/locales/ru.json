@@ -30,6 +30,7 @@
   "Browser cookies are unavailable. Check the browser installation, browser permissions, and cookie store (close the browser first on Windows; Chromium encryption may require importing a Netscape cookies file); alternatively import a Netscape cookies file.": "Cookie браузера недоступны. Проверьте установку браузера, его разрешения и хранилище cookie (в Windows сначала закройте браузер; из-за шифрования Chromium может потребоваться импорт файла cookie в формате Netscape); или импортируйте файл cookie в формате Netscape.",
   "Browser preview: open the desktop app for subtitle matching and downloads.": "Просмотр в браузере: для поиска по субтитрам и загрузок откройте настольное приложение.",
   "Browser session": "Сеанс браузера",
+  "Bundled subtitle networking support is missing. Reinstall the app.": "Отсутствует встроенный модуль сетевого доступа к субтитрам. Переустановите приложение.",
   "Canada": "Канада",
   "Cancel": "Отмена",
   "Canceled. Partial download files deleted.": "Отменено. Частично загруженные файлы удалены.",
@@ -145,6 +146,7 @@
   "Padding in seconds": "Отступ в секундах",
   "Palestine": "Палестина",
   "Pause": "Пауза",
+  "Play in app window ↗": "Воспроизвести в окне приложения ↗",
   "Playhead": "Маркер",
   "Portable application directory is not writable. Move the entire folder to a writable directory.": "В папку портативного приложения нельзя записывать. Перенесите всю папку в каталог, доступный для записи.",
   "Portugal": "Португалия",
@@ -189,6 +191,7 @@
   "The browser cookie database could not be accessed. Close the browser and check its profile permissions.": "Не удалось получить доступ к базе cookie браузера. Закройте браузер и проверьте права доступа к его профилю.",
   "The download worker hit an internal error. Retry the download.": "В обработчике загрузки произошла внутренняя ошибка. Повторите загрузку.",
   "The exact requested format is unavailable. Choose a format listed by Analyze; no lower quality was substituted.": "Точно запрошенный формат недоступен. Выберите формат из списка после анализа; замена на более низкое качество не выполнялась.",
+  "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.": "Не удалось определить адрес медиасервера. Проверьте настройки DNS, VPN и прокси.",
   "The media server certificate could not be verified. Check the bundled certificate store and network trust settings. Certificate verification was not bypassed.": "Не удалось проверить сертификат медиасервера. Проверьте встроенное хранилище сертификатов и настройки доверия сети. Проверка сертификата не отключалась.",
   "The owner does not allow this video to be embedded. Downloads may still be available.": "Владелец не разрешает встраивание этого видео. Загрузки могут оставаться доступными.",
   "The secure network connection closed unexpectedly. Try again later; certificate checks remain enabled.": "Защищённое сетевое соединение неожиданно закрылось. Повторите позже; проверка сертификатов остаётся включённой.",
@@ -243,6 +246,5 @@
   "← Back to YouGlish results": "← Назад к результатам YouGlish",
   "■ Stop": "■ Остановить",
   "▶ Preview selection": "▶ Просмотр выделенного",
-  "＋ Add to Download Queue": "＋ Добавить в очередь загрузок",
-  "Play in app window ↗": "Воспроизвести в окне приложения ↗"
+  "＋ Add to Download Queue": "＋ Добавить в очередь загрузок"
 }

@@ -11,6 +11,7 @@ function run(cmd, args, options = {}) {
   if (r.status !== 0) throw Error(`${cmd} failed (${r.status})`);
   return r;
 }
+run("python3", ["-m", "unittest", "discover", "-s", "tools/tests"]);
 run(process.execPath, ["scripts/prepare-sidecars.mjs"]);
 run(process.execPath, [
   "scripts/desktop.mjs",

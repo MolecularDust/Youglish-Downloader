@@ -73,6 +73,10 @@ fn base(s: &Settings) -> Result<std::process::Command, String> {
         "--compat-options",
         "prefer-legacy-http-handler",
     ]);
+    #[cfg(target_os = "macos")]
+    c.arg("--no-plugin-dirs")
+        .arg("--plugin-dirs")
+        .arg(platform::subtitle_plugin_dir()?);
     if let Ok(p) = platform::binary("ffmpeg") {
         c.arg("--ffmpeg-location").arg(p.parent().unwrap());
     }
@@ -97,6 +101,12 @@ fn safe_error(text: &str) -> String {
     } else if diagnostics::http_statuses(text).contains(&429) {
         "YouTube rate-limited this request. Stop and try later; automatic retries are disabled."
             .into()
+    } else if t.contains("could not resolve host")
+        || t.contains("could not contact dns servers")
+        || t.contains("name or service not known")
+        || t.contains("nodename nor servname provided")
+    {
+        "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.".into()
     } else if diagnostics::connection_reset(text)
         || t.contains("ssl_connect")
         || t.contains("unexpected_eof")
@@ -1399,5 +1409,15 @@ mod playback_window_tests {
         for start in [-1., f64::NAN, f64::INFINITY, 604801.] {
             assert!(playback_window_url("I2xDZlpInik", start).is_err());
         }
+    }
+}
+
+#[cfg(test)]
+mod dns_error_tests {
+    #[test]
+    fn dns_failure_is_actionable_without_exposing_raw_diagnostics() {
+        let error = super::safe_error("ERROR: Failed to perform, curl: (6) Could not resolve host: PRIVATE_HOST (Could not contact DNS servers). https://example.test/?token=PRIVATE_TOKEN /Users/PRIVATE_PATH");
+        assert!(error.contains("DNS"));
+        for secret in ["PRIVATE", "https://", "/Users/"] { assert!(!error.contains(secret)); }
     }
 }

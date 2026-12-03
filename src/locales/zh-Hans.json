@@ -30,6 +30,7 @@
   "Browser cookies are unavailable. Check the browser installation, browser permissions, and cookie store (close the browser first on Windows; Chromium encryption may require importing a Netscape cookies file); alternatively import a Netscape cookies file.": "无法使用浏览器 Cookie。请检查浏览器的安装、权限和 Cookie 存储 (在 Windows 上请先关闭浏览器；Chromium 的加密可能需要导入 Netscape 格式的 Cookie 文件)；或者直接导入 Netscape 格式的 Cookie 文件。",
   "Browser preview: open the desktop app for subtitle matching and downloads.": "浏览器预览：字幕匹配和下载请打开桌面应用。",
   "Browser session": "浏览器会话",
+  "Bundled subtitle networking support is missing. Reinstall the app.": "缺少随应用附带的字幕网络支持组件。请重新安装应用。",
   "Canada": "加拿大",
   "Cancel": "取消",
   "Canceled. Partial download files deleted.": "已取消。未完成的下载文件已删除。",
@@ -145,6 +146,7 @@
   "Padding in seconds": "留白 (秒)",
   "Palestine": "巴勒斯坦",
   "Pause": "暂停",
+  "Play in app window ↗": "在应用窗口中播放 ↗",
   "Playhead": "播放头",
   "Portable application directory is not writable. Move the entire folder to a writable directory.": "便携版应用所在目录不可写。请将整个文件夹移到可写的目录。",
   "Portugal": "葡萄牙",
@@ -189,6 +191,7 @@
   "The browser cookie database could not be accessed. Close the browser and check its profile permissions.": "无法访问浏览器的 Cookie 数据库。请关闭浏览器并检查其配置文件的权限。",
   "The download worker hit an internal error. Retry the download.": "下载进程遇到内部错误。请重试下载。",
   "The exact requested format is unavailable. Choose a format listed by Analyze; no lower quality was substituted.": "所请求的确切格式不可用。请从分析列出的格式中选择；未用较低画质替代。",
+  "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.": "无法解析媒体服务器地址。请检查 DNS、VPN 和代理设置。",
   "The media server certificate could not be verified. Check the bundled certificate store and network trust settings. Certificate verification was not bypassed.": "无法验证媒体服务器的证书。请检查内置的证书存储和网络信任设置。证书验证未被绕过。",
   "The owner does not allow this video to be embedded. Downloads may still be available.": "视频所有者不允许嵌入此视频。下载可能仍然可用。",
   "The secure network connection closed unexpectedly. Try again later; certificate checks remain enabled.": "安全网络连接意外关闭。请稍后重试；证书检查仍保持开启。",
@@ -243,6 +246,5 @@
   "← Back to YouGlish results": "← 返回 YouGlish 结果",
   "■ Stop": "■ 停止",
   "▶ Preview selection": "▶ 预览选区",
-  "＋ Add to Download Queue": "＋ 添加到下载队列",
-  "Play in app window ↗": "在应用窗口中播放 ↗"
+  "＋ Add to Download Queue": "＋ 添加到下载队列"
 }

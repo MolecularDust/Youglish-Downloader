@@ -57,3 +57,9 @@ Portable mode is enabled by portable.marker next to the executable. Settings, ca
 ## Guided installer build tools
 
 Mac disk-image layout uses build-only `dmgbuild 1.6.5`, `ds_store 1.3.1`, and `mac_alias 2.2.2` (MIT licences), pinned in `tools/installer/requirements.txt` and installed into the ignored `.tools/installer-python` environment. They generate Finder layout metadata without interactive Finder automation and are not bundled into the application. The Settings shortcut remains a native Finder alias to Apple's own Security preference pane.
+
+## macOS subtitle network adapter
+
+The bundled `yt-dlp-plugins/youglish` adapter keeps YouTube subtitle requests on the app's existing standard HTTP handler preference. With pinned yt-dlp 2026.11.23, the extractor sets a curl transport hint on subtitle tracks; on the reproduced macOS configuration that curl runtime failed DNS resolution even though metadata loaded. The adapter removes only that subtitle transport hint, preserving URLs, headers, account cookies, proxies, TLS verification, media formats and upstream errors. Only this bundled plugin directory is loaded on macOS; Windows and Linux retain their existing handling.
+
+Reference: https://github.com/yt-dlp/yt-dlp/blob/2026.11.23/yt_dlp/extractor/youtube/_video.py and https://github.com/yt-dlp/yt-dlp#developing-plugins . This fixes caption retrieval; it does not change the separate embedded YouTube player's sign-in behavior. Regression checks: `python3 -m unittest discover -s tools/tests`.

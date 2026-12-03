@@ -47,6 +47,23 @@ pub fn binary(name: &str) -> Result<PathBuf, String> {
     ))
 }
 static CACHE_DIR: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
+/// Only load our bundled subtitle transport adapter, never plugins from user/config directories.
+#[cfg(target_os = "macos")]
+pub fn subtitle_plugin_dir() -> Result<PathBuf, String> {
+    const MODULE: &str = "youglish/yt_dlp_plugins/extractor/subtitle_network.py";
+    let exe = std::env::current_exe().map_err(|_| "Cannot locate application")?;
+    let bundled = exe.parent().unwrap().join("../Resources/yt-dlp-plugins");
+    if bundled.join(MODULE).is_file() {
+        return Ok(bundled);
+    }
+    if cfg!(debug_assertions) {
+        let local = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("resources/yt-dlp-plugins");
+        if local.join(MODULE).is_file() {
+            return Ok(local);
+        }
+    }
+    Err("Bundled subtitle networking support is missing. Reinstall the app.".into())
+}
 /// Private folder where yt-dlp keeps downloaded player scripts and solved challenges.
 pub fn set_cache_dir(path: PathBuf) {
     let _ = std::fs::create_dir_all(&path);

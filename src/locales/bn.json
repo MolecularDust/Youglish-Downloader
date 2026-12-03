@@ -30,6 +30,7 @@
   "Browser cookies are unavailable. Check the browser installation, browser permissions, and cookie store (close the browser first on Windows; Chromium encryption may require importing a Netscape cookies file); alternatively import a Netscape cookies file.": "ব্রাউজারের কুকি পাওয়া যাচ্ছে না। ব্রাউজারের ইনস্টলেশন, অনুমতি ও কুকি স্টোর পরীক্ষা করুন (Windows-এ আগে ব্রাউজার বন্ধ করুন; Chromium-এর এনক্রিপশনের কারণে Netscape কুকি ফাইল ইমপোর্ট করতে হতে পারে); অথবা একটি Netscape কুকি ফাইল ইমপোর্ট করুন।",
   "Browser preview: open the desktop app for subtitle matching and downloads.": "ব্রাউজার প্রিভিউ: সাবটাইটেল মেলানো ও ডাউনলোডের জন্য ডেস্কটপ অ্যাপ খুলুন।",
   "Browser session": "ব্রাউজারের সেশন",
+  "Bundled subtitle networking support is missing. Reinstall the app.": "অ্যাপের সঙ্গে থাকা সাবটাইটেল নেটওয়ার্ক সহায়তা অনুপস্থিত। অ্যাপটি পুনরায় ইনস্টল করুন।",
   "Canada": "কানাডা",
   "Cancel": "বাতিল",
   "Canceled. Partial download files deleted.": "বাতিল করা হয়েছে। অসম্পূর্ণ ডাউনলোড ফাইল মুছে ফেলা হয়েছে।",
@@ -145,6 +146,7 @@
   "Padding in seconds": "সেকেন্ডে প্যাডিং",
   "Palestine": "ফিলিস্তিন",
   "Pause": "বিরতি",
+  "Play in app window ↗": "অ্যাপের উইন্ডোতে চালান ↗",
   "Playhead": "প্লেহেড",
   "Portable application directory is not writable. Move the entire folder to a writable directory.": "পোর্টেবল অ্যাপের ডিরেক্টরিতে লেখা যাচ্ছে না। পুরো ফোল্ডারটি এমন কোনো ডিরেক্টরিতে সরান যেখানে লেখা যায়।",
   "Portugal": "পর্তুগাল",
@@ -189,6 +191,7 @@
   "The browser cookie database could not be accessed. Close the browser and check its profile permissions.": "ব্রাউজারের কুকি ডেটাবেসে ঢোকা যায়নি। ব্রাউজার বন্ধ করুন এবং তার প্রোফাইলের অনুমতি পরীক্ষা করুন।",
   "The download worker hit an internal error. Retry the download.": "ডাউনলোডের প্রক্রিয়ায় অভ্যন্তরীণ ত্রুটি হয়েছে। আবার ডাউনলোড করার চেষ্টা করুন।",
   "The exact requested format is unavailable. Choose a format listed by Analyze; no lower quality was substituted.": "ঠিক যে ফরম্যাট চাওয়া হয়েছিল তা পাওয়া যাচ্ছে না। বিশ্লেষণে দেখানো কোনো ফরম্যাট বেছে নিন; কম মানের কিছু দিয়ে বদলানো হয়নি।",
+  "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.": "মিডিয়া সার্ভারের ঠিকানা নির্ণয় করা যায়নি। DNS, VPN এবং প্রক্সি সেটিংস পরীক্ষা করুন।",
   "The media server certificate could not be verified. Check the bundled certificate store and network trust settings. Certificate verification was not bypassed.": "মিডিয়া সার্ভারের সার্টিফিকেট যাচাই করা যায়নি। সঙ্গে আসা সার্টিফিকেট স্টোর ও নেটওয়ার্কের বিশ্বাসযোগ্যতার সেটিংস পরীক্ষা করুন। সার্টিফিকেট যাচাই এড়িয়ে যাওয়া হয়নি।",
   "The owner does not allow this video to be embedded. Downloads may still be available.": "মালিক এই ভিডিওটি এমবেড করার অনুমতি দেননি। ডাউনলোড তবুও পাওয়া যেতে পারে।",
   "The secure network connection closed unexpectedly. Try again later; certificate checks remain enabled.": "নিরাপদ নেটওয়ার্ক সংযোগ হঠাৎ বন্ধ হয়ে গেছে। পরে আবার চেষ্টা করুন; সার্টিফিকেট যাচাই চালু আছে।",
@@ -243,6 +246,5 @@
   "← Back to YouGlish results": "← YouGlish ফলাফলে ফিরে যান",
   "■ Stop": "■ থামান",
   "▶ Preview selection": "▶ বাছাই অংশের প্রিভিউ",
-  "＋ Add to Download Queue": "＋ ডাউনলোডের সারিতে যোগ করুন",
-  "Play in app window ↗": "অ্যাপের উইন্ডোতে চালান ↗"
+  "＋ Add to Download Queue": "＋ ডাউনলোডের সারিতে যোগ করুন"
 }

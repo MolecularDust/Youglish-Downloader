@@ -30,6 +30,7 @@
   "Browser cookies are unavailable. Check the browser installation, browser permissions, and cookie store (close the browser first on Windows; Chromium encryption may require importing a Netscape cookies file); alternatively import a Netscape cookies file.": "బ్రౌజర్ కుక్కీలు అందుబాటులో లేవు. బ్రౌజర్ ఇన్‌స్టాలేషన్, బ్రౌజర్ అనుమతులు, కుక్కీ స్టోర్‌ను తనిఖీ చేయండి (Windowsలో ముందుగా బ్రౌజర్‌ను మూసివేయండి; Chromium ఎన్‌క్రిప్షన్ వల్ల Netscape కుక్కీల ఫైల్‌ను దిగుమతి చేయాల్సి రావచ్చు); లేదా Netscape కుక్కీల ఫైల్‌ను దిగుమతి చేయండి.",
   "Browser preview: open the desktop app for subtitle matching and downloads.": "బ్రౌజర్ ప్రివ్యూ: సబ్‌టైటిల్ సరిపోల్చడానికి మరియు డౌన్‌లోడ్‌ల కోసం డెస్క్‌టాప్ యాప్‌ను తెరవండి.",
   "Browser session": "బ్రౌజర్ సెషన్",
+  "Bundled subtitle networking support is missing. Reinstall the app.": "యాప్‌తో వచ్చే ఉపశీర్షికల నెట్‌వర్క్ మద్దతు లేదు. యాప్‌ను మళ్లీ ఇన్‌స్టాల్ చేయండి.",
   "Canada": "కెనడా",
   "Cancel": "రద్దు చేయండి",
   "Canceled. Partial download files deleted.": "రద్దు చేయబడింది. అసంపూర్ణ డౌన్‌లోడ్ ఫైళ్లు తొలగించబడ్డాయి.",
@@ -145,6 +146,7 @@
   "Padding in seconds": "సెకన్లలో ప్యాడింగ్",
   "Palestine": "పాలస్తీనా",
   "Pause": "పాజ్",
+  "Play in app window ↗": "యాప్ విండోలో ప్లే చేయండి ↗",
   "Playhead": "ప్లేహెడ్",
   "Portable application directory is not writable. Move the entire folder to a writable directory.": "పోర్టబుల్ అప్లికేషన్ డైరెక్టరీలో రాయలేం. మొత్తం ఫోల్డర్‌ను రాయగలిగే డైరెక్టరీకి తరలించండి.",
   "Portugal": "పోర్చుగల్",
@@ -189,6 +191,7 @@
   "The browser cookie database could not be accessed. Close the browser and check its profile permissions.": "బ్రౌజర్ కుక్కీ డేటాబేస్‌ను యాక్సెస్ చేయలేకపోయాం. బ్రౌజర్‌ను మూసివేసి, దాని ప్రొఫైల్ అనుమతులను తనిఖీ చేయండి.",
   "The download worker hit an internal error. Retry the download.": "డౌన్‌లోడ్ ప్రాసెస్‌లో అంతర్గత లోపం వచ్చింది. డౌన్‌లోడ్‌ను మళ్లీ ప్రయత్నించండి.",
   "The exact requested format is unavailable. Choose a format listed by Analyze; no lower quality was substituted.": "కోరిన ఖచ్చితమైన ఫార్మాట్ అందుబాటులో లేదు. విశ్లేషణలో చూపిన ఫార్మాట్‌ను ఎంచుకోండి; తక్కువ నాణ్యతను ప్రత్యామ్నాయంగా వాడలేదు.",
+  "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.": "మీడియా సర్వర్ చిరునామాను గుర్తించలేకపోయాము. మీ DNS, VPN మరియు ప్రాక్సీ సెట్టింగ్‌లను తనిఖీ చేయండి.",
   "The media server certificate could not be verified. Check the bundled certificate store and network trust settings. Certificate verification was not bypassed.": "మీడియా సర్వర్ సర్టిఫికెట్‌ను ధృవీకరించలేకపోయాం. ప్యాకేజీలోని సర్టిఫికెట్ స్టోర్‌ను, నెట్‌వర్క్ నమ్మకం సెట్టింగ్‌లను తనిఖీ చేయండి. సర్టిఫికెట్ ధృవీకరణను దాటవేయలేదు.",
   "The owner does not allow this video to be embedded. Downloads may still be available.": "ఈ వీడియోను ఎంబెడ్ చేయడానికి యజమాని అనుమతించరు. డౌన్‌లోడ్‌లు ఇంకా అందుబాటులో ఉండవచ్చు.",
   "The secure network connection closed unexpectedly. Try again later; certificate checks remain enabled.": "సురక్షిత నెట్‌వర్క్ కనెక్షన్ అనుకోకుండా మూసుకుంది. తర్వాత మళ్లీ ప్రయత్నించండి; సర్టిఫికెట్ తనిఖీలు ఆన్‌లోనే ఉంటాయి.",
@@ -243,6 +246,5 @@
   "← Back to YouGlish results": "← YouGlish ఫలితాలకు తిరిగి వెళ్ళండి",
   "■ Stop": "■ ఆపండి",
   "▶ Preview selection": "▶ ఎంపిక ప్రివ్యూ",
-  "＋ Add to Download Queue": "＋ డౌన్‌లోడ్ వరుసకు జోడించండి",
-  "Play in app window ↗": "యాప్ విండోలో ప్లే చేయండి ↗"
+  "＋ Add to Download Queue": "＋ డౌన్‌లోడ్ వరుసకు జోడించండి"
 }

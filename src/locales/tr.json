@@ -30,6 +30,7 @@
   "Browser cookies are unavailable. Check the browser installation, browser permissions, and cookie store (close the browser first on Windows; Chromium encryption may require importing a Netscape cookies file); alternatively import a Netscape cookies file.": "Tarayıcı çerezleri kullanılamıyor. Tarayıcı kurulumunu, tarayıcı izinlerini ve çerez deposunu kontrol edin (Windows’ta önce tarayıcıyı kapatın; Chromium şifrelemesi bir Netscape çerez dosyasının içe aktarılmasını gerektirebilir); ya da bir Netscape çerez dosyası içe aktarın.",
   "Browser preview: open the desktop app for subtitle matching and downloads.": "Tarayıcı önizlemesi: altyazı eşleştirme ve indirmeler için masaüstü uygulamasını açın.",
   "Browser session": "Tarayıcı oturumu",
+  "Bundled subtitle networking support is missing. Reinstall the app.": "Uygulamayla gelen altyazı ağ desteği eksik. Uygulamayı yeniden yükleyin.",
   "Canada": "Kanada",
   "Cancel": "İptal",
   "Canceled. Partial download files deleted.": "İptal edildi. Kısmen indirilen dosyalar silindi.",
@@ -145,6 +146,7 @@
   "Padding in seconds": "Saniye cinsinden pay",
   "Palestine": "Filistin",
   "Pause": "Duraklat",
+  "Play in app window ↗": "Uygulama penceresinde oynat ↗",
   "Playhead": "Oynatma imleci",
   "Portable application directory is not writable. Move the entire folder to a writable directory.": "Taşınabilir uygulama dizinine yazılamıyor. Klasörün tamamını yazılabilir bir dizine taşıyın.",
   "Portugal": "Portekiz",
@@ -189,6 +191,7 @@
   "The browser cookie database could not be accessed. Close the browser and check its profile permissions.": "Tarayıcı çerez veritabanına erişilemedi. Tarayıcıyı kapatın ve profil izinlerini kontrol edin.",
   "The download worker hit an internal error. Retry the download.": "İndirme işleminde bir iç hata oluştu. İndirmeyi yeniden deneyin.",
   "The exact requested format is unavailable. Choose a format listed by Analyze; no lower quality was substituted.": "İstenen kesin biçim kullanılamıyor. Analizde listelenen bir biçim seçin; daha düşük kalite yerine konmadı.",
+  "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.": "Medya sunucusunun adresi çözümlenemedi. DNS, VPN ve proxy ayarlarınızı kontrol edin.",
   "The media server certificate could not be verified. Check the bundled certificate store and network trust settings. Certificate verification was not bypassed.": "Medya sunucusunun sertifikası doğrulanamadı. Paketlenmiş sertifika deposunu ve ağ güven ayarlarını kontrol edin. Sertifika doğrulaması atlanmadı.",
   "The owner does not allow this video to be embedded. Downloads may still be available.": "Video sahibi bu videonun gömülmesine izin vermiyor. İndirmeler yine de kullanılabilir olabilir.",
   "The secure network connection closed unexpectedly. Try again later; certificate checks remain enabled.": "Güvenli ağ bağlantısı beklenmedik şekilde kapandı. Daha sonra yeniden deneyin; sertifika denetimleri açık kalır.",
@@ -243,6 +246,5 @@
   "← Back to YouGlish results": "← YouGlish sonuçlarına dön",
   "■ Stop": "■ Durdur",
   "▶ Preview selection": "▶ Seçimi önizle",
-  "＋ Add to Download Queue": "＋ İndirme kuyruğuna ekle",
-  "Play in app window ↗": "Uygulama penceresinde oynat ↗"
+  "＋ Add to Download Queue": "＋ İndirme kuyruğuna ekle"
 }

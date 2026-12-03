@@ -38,3 +38,7 @@ docs/TEST_RESULTS.md
 
 dist-portable/
 dist-installer/
+
+# Python installer/transport test caches
+__pycache__/
+*.pyc

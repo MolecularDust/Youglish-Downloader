@@ -30,6 +30,7 @@
   "Browser cookies are unavailable. Check the browser installation, browser permissions, and cookie store (close the browser first on Windows; Chromium encryption may require importing a Netscape cookies file); alternatively import a Netscape cookies file.": "ไม่สามารถใช้คุกกี้ของเบราว์เซอร์ได้ ตรวจสอบการติดตั้งเบราว์เซอร์ สิทธิ์ของเบราว์เซอร์ และที่เก็บคุกกี้ (บน Windows ให้ปิดเบราว์เซอร์ก่อน การเข้ารหัสของ Chromium อาจต้องนำเข้าไฟล์คุกกี้แบบ Netscape) หรือนำเข้าไฟล์คุกกี้แบบ Netscape แทน",
   "Browser preview: open the desktop app for subtitle matching and downloads.": "ตัวอย่างในเบราว์เซอร์: เปิดแอปเดสก์ท็อปเพื่อจับคู่คำบรรยายและดาวน์โหลด",
   "Browser session": "เซสชันของเบราว์เซอร์",
+  "Bundled subtitle networking support is missing. Reinstall the app.": "ไม่พบส่วนสนับสนุนเครือข่ายคำบรรยายที่มาพร้อมแอป โปรดติดตั้งแอปใหม่",
   "Canada": "แคนาดา",
   "Cancel": "ยกเลิก",
   "Canceled. Partial download files deleted.": "ยกเลิกแล้ว ลบไฟล์ดาวน์โหลดที่ไม่สมบูรณ์แล้ว",
@@ -145,6 +146,7 @@
   "Padding in seconds": "ส่วนเผื่อเป็นวินาที",
   "Palestine": "ปาเลสไตน์",
   "Pause": "หยุดชั่วคราว",
+  "Play in app window ↗": "เล่นในหน้าต่างแอป ↗",
   "Playhead": "หัวเล่น",
   "Portable application directory is not writable. Move the entire folder to a writable directory.": "ไดเรกทอรีของแอปแบบพกพาเขียนไม่ได้ ย้ายทั้งโฟลเดอร์ไปยังไดเรกทอรีที่เขียนได้",
   "Portugal": "โปรตุเกส",
@@ -189,6 +191,7 @@
   "The browser cookie database could not be accessed. Close the browser and check its profile permissions.": "เข้าถึงฐานข้อมูลคุกกี้ของเบราว์เซอร์ไม่ได้ ปิดเบราว์เซอร์และตรวจสอบสิทธิ์ของโปรไฟล์",
   "The download worker hit an internal error. Retry the download.": "กระบวนการดาวน์โหลดเกิดข้อผิดพลาดภายใน ลองดาวน์โหลดใหม่",
   "The exact requested format is unavailable. Choose a format listed by Analyze; no lower quality was substituted.": "ไม่มีรูปแบบที่ร้องขอตรงตัว เลือกรูปแบบที่แสดงหลังการวิเคราะห์ ไม่ได้ใช้คุณภาพที่ต่ำกว่าแทน",
+  "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.": "ไม่สามารถค้นหาที่อยู่ของเซิร์ฟเวอร์สื่อได้ โปรดตรวจสอบการตั้งค่า DNS, VPN และพร็อกซี",
   "The media server certificate could not be verified. Check the bundled certificate store and network trust settings. Certificate verification was not bypassed.": "ตรวจสอบใบรับรองของเซิร์ฟเวอร์สื่อไม่ได้ ตรวจสอบที่เก็บใบรับรองที่มาพร้อมแอปและการตั้งค่าความน่าเชื่อถือของเครือข่าย ไม่ได้ข้ามการตรวจสอบใบรับรอง",
   "The owner does not allow this video to be embedded. Downloads may still be available.": "เจ้าของไม่อนุญาตให้ฝังวิดีโอนี้ การดาวน์โหลดอาจยังใช้ได้",
   "The secure network connection closed unexpectedly. Try again later; certificate checks remain enabled.": "การเชื่อมต่อเครือข่ายที่ปลอดภัยถูกปิดโดยไม่คาดคิด ลองใหม่ภายหลัง การตรวจสอบใบรับรองยังเปิดอยู่",
@@ -243,6 +246,5 @@
   "← Back to YouGlish results": "← กลับไปยังผลลัพธ์ YouGlish",
   "■ Stop": "■ หยุด",
   "▶ Preview selection": "▶ ดูตัวอย่างช่วงที่เลือก",
-  "＋ Add to Download Queue": "＋ เพิ่มลงคิวดาวน์โหลด",
-  "Play in app window ↗": "เล่นในหน้าต่างแอป ↗"
+  "＋ Add to Download Queue": "＋ เพิ่มลงคิวดาวน์โหลด"
 }

@@ -30,6 +30,7 @@
   "Browser cookies are unavailable. Check the browser installation, browser permissions, and cookie store (close the browser first on Windows; Chromium encryption may require importing a Netscape cookies file); alternatively import a Netscape cookies file.": "I cookie del browser non sono disponibili. Controlla l’installazione del browser, i suoi permessi e l’archivio dei cookie (su Windows chiudi prima il browser; la cifratura di Chromium può richiedere l’importazione di un file di cookie Netscape); in alternativa importa un file di cookie Netscape.",
   "Browser preview: open the desktop app for subtitle matching and downloads.": "Anteprima nel browser: apri l’app desktop per cercare nei sottotitoli e scaricare.",
   "Browser session": "Sessione del browser",
+  "Bundled subtitle networking support is missing. Reinstall the app.": "Manca il supporto di rete integrato per i sottotitoli. Reinstalla l’app.",
   "Canada": "Canada",
   "Cancel": "Annulla",
   "Canceled. Partial download files deleted.": "Annullato. I file di download parziali sono stati eliminati.",
@@ -145,6 +146,7 @@
   "Padding in seconds": "Margine in secondi",
   "Palestine": "Palestina",
   "Pause": "Pausa",
+  "Play in app window ↗": "Riproduci nella finestra dell’app ↗",
   "Playhead": "Testina",
   "Portable application directory is not writable. Move the entire folder to a writable directory.": "La cartella dell’applicazione portatile non è scrivibile. Sposta l’intera cartella in una posizione scrivibile.",
   "Portugal": "Portogallo",
@@ -189,6 +191,7 @@
   "The browser cookie database could not be accessed. Close the browser and check its profile permissions.": "Impossibile accedere al database dei cookie del browser. Chiudi il browser e controlla i permessi del suo profilo.",
   "The download worker hit an internal error. Retry the download.": "Il processo di download ha riscontrato un errore interno. Riprova il download.",
   "The exact requested format is unavailable. Choose a format listed by Analyze; no lower quality was substituted.": "Il formato esatto richiesto non è disponibile. Scegli un formato tra quelli elencati dall’analisi; non è stata sostituita una qualità inferiore.",
+  "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.": "Impossibile risolvere l’indirizzo del server multimediale. Controlla le impostazioni DNS, VPN e proxy.",
   "The media server certificate could not be verified. Check the bundled certificate store and network trust settings. Certificate verification was not bypassed.": "Impossibile verificare il certificato del server multimediale. Controlla l’archivio dei certificati incluso e le impostazioni di fiducia della rete. La verifica del certificato non è stata aggirata.",
   "The owner does not allow this video to be embedded. Downloads may still be available.": "Il proprietario non consente di incorporare questo video. I download potrebbero essere comunque disponibili.",
   "The secure network connection closed unexpectedly. Try again later; certificate checks remain enabled.": "La connessione di rete sicura si è chiusa inaspettatamente. Riprova più tardi; i controlli dei certificati restano attivi.",
@@ -243,6 +246,5 @@
   "← Back to YouGlish results": "← Torna ai risultati di YouGlish",
   "■ Stop": "■ Ferma",
   "▶ Preview selection": "▶ Anteprima della selezione",
-  "＋ Add to Download Queue": "＋ Aggiungi alla coda di download",
-  "Play in app window ↗": "Riproduci nella finestra dell’app ↗"
+  "＋ Add to Download Queue": "＋ Aggiungi alla coda di download"
 }

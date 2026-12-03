@@ -30,6 +30,7 @@
   "Browser cookies are unavailable. Check the browser installation, browser permissions, and cookie store (close the browser first on Windows; Chromium encryption may require importing a Netscape cookies file); alternatively import a Netscape cookies file.": "ملفات تعريف الارتباط للمتصفح غير متاحة. تحقق من تثبيت المتصفح وأذوناته ومخزن ملفات تعريف الارتباط (في Windows أغلق المتصفح أولًا؛ وقد يتطلب تشفير Chromium استيراد ملف Netscape للكوكيز)؛ أو استورد ملف Netscape للكوكيز.",
   "Browser preview: open the desktop app for subtitle matching and downloads.": "معاينة المتصفح: افتح تطبيق سطح المكتب لمطابقة الترجمة والتنزيل.",
   "Browser session": "جلسة المتصفح",
+  "Bundled subtitle networking support is missing. Reinstall the app.": "دعم شبكة الترجمة المرفق مفقود. أعد تثبيت التطبيق.",
   "Canada": "كندا",
   "Cancel": "إلغاء",
   "Canceled. Partial download files deleted.": "أُلغيت العملية. حُذفت ملفات التنزيل الجزئية.",
@@ -145,6 +146,7 @@
   "Padding in seconds": "الهامش بالثواني",
   "Palestine": "فلسطين",
   "Pause": "إيقاف مؤقت",
+  "Play in app window ↗": "تشغيل في نافذة التطبيق ↗",
   "Playhead": "رأس التشغيل",
   "Portable application directory is not writable. Move the entire folder to a writable directory.": "لا يمكن الكتابة في مجلد التطبيق المحمول. انقل المجلد بأكمله إلى مجلد يمكن الكتابة فيه.",
   "Portugal": "البرتغال",
@@ -189,6 +191,7 @@
   "The browser cookie database could not be accessed. Close the browser and check its profile permissions.": "تعذّر الوصول إلى قاعدة بيانات كوكيز المتصفح. أغلق المتصفح وتحقق من أذونات ملفه الشخصي.",
   "The download worker hit an internal error. Retry the download.": "واجهت عملية التنزيل خطأً داخليًا. أعد محاولة التنزيل.",
   "The exact requested format is unavailable. Choose a format listed by Analyze; no lower quality was substituted.": "الصيغة المطلوبة بالضبط غير متاحة. اختر صيغة من الصيغ التي يعرضها التحليل؛ ولم تُستبدل بجودة أقل.",
+  "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.": "تعذّر تحديد عنوان خادم الوسائط. تحقّق من إعدادات DNS وVPN والوكيل.",
   "The media server certificate could not be verified. Check the bundled certificate store and network trust settings. Certificate verification was not bypassed.": "تعذّر التحقق من شهادة خادم الوسائط. تحقق من مخزن الشهادات المرفق وإعدادات الثقة في الشبكة. لم يُتجاوز التحقق من الشهادة.",
   "The owner does not allow this video to be embedded. Downloads may still be available.": "لا يسمح مالك هذا الفيديو بتضمينه. قد تظل التنزيلات متاحة.",
   "The secure network connection closed unexpectedly. Try again later; certificate checks remain enabled.": "انقطع اتصال الشبكة الآمن بشكل غير متوقع. حاول مرة أخرى لاحقًا؛ فعمليات فحص الشهادات ما زالت مفعّلة.",
@@ -243,6 +246,5 @@
   "← Back to YouGlish results": "→ العودة إلى نتائج YouGlish",
   "■ Stop": "■ إيقاف",
   "▶ Preview selection": "◀ معاينة التحديد",
-  "＋ Add to Download Queue": "＋ إضافة إلى قائمة انتظار التنزيل",
-  "Play in app window ↗": "تشغيل في نافذة التطبيق ↗"
+  "＋ Add to Download Queue": "＋ إضافة إلى قائمة انتظار التنزيل"
 }

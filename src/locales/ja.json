@@ -30,6 +30,7 @@
   "Browser cookies are unavailable. Check the browser installation, browser permissions, and cookie store (close the browser first on Windows; Chromium encryption may require importing a Netscape cookies file); alternatively import a Netscape cookies file.": "ブラウザの Cookie を利用できません。ブラウザのインストール、アクセス許可、Cookie ストアを確認してください (Windows では先にブラウザを閉じてください。Chromium の暗号化により、Netscape 形式の Cookie ファイルの読み込みが必要な場合があります)。または Netscape 形式の Cookie ファイルを読み込んでください。",
   "Browser preview: open the desktop app for subtitle matching and downloads.": "ブラウザのプレビュー: 字幕の照合とダウンロードにはデスクトップアプリを開いてください。",
   "Browser session": "ブラウザのセッション",
+  "Bundled subtitle networking support is missing. Reinstall the app.": "同梱の字幕ネットワークサポートがありません。アプリを再インストールしてください。",
   "Canada": "カナダ",
   "Cancel": "キャンセル",
   "Canceled. Partial download files deleted.": "キャンセルしました。ダウンロードの途中ファイルを削除しました。",
@@ -145,6 +146,7 @@
   "Padding in seconds": "余白 (秒)",
   "Palestine": "パレスチナ",
   "Pause": "一時停止",
+  "Play in app window ↗": "アプリのウィンドウで再生 ↗",
   "Playhead": "再生ヘッド",
   "Portable application directory is not writable. Move the entire folder to a writable directory.": "ポータブル版アプリのフォルダに書き込めません。フォルダ全体を書き込み可能な場所に移動してください。",
   "Portugal": "ポルトガル",
@@ -189,6 +191,7 @@
   "The browser cookie database could not be accessed. Close the browser and check its profile permissions.": "ブラウザの Cookie データベースにアクセスできませんでした。ブラウザを閉じ、プロファイルのアクセス権を確認してください。",
   "The download worker hit an internal error. Retry the download.": "ダウンロード処理で内部エラーが発生しました。ダウンロードをやり直してください。",
   "The exact requested format is unavailable. Choose a format listed by Analyze; no lower quality was substituted.": "指定されたフォーマットは利用できません。解析で表示されたフォーマットを選んでください。より低い画質への置き換えは行われていません。",
+  "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.": "メディアサーバーのアドレスを解決できませんでした。DNS、VPN、プロキシの設定を確認してください。",
   "The media server certificate could not be verified. Check the bundled certificate store and network trust settings. Certificate verification was not bypassed.": "メディアサーバの証明書を検証できませんでした。同梱の証明書ストアとネットワークの信頼設定を確認してください。証明書の検証は省略されていません。",
   "The owner does not allow this video to be embedded. Downloads may still be available.": "この動画の所有者は埋め込みを許可していません。ダウンロードは引き続き利用できる場合があります。",
   "The secure network connection closed unexpectedly. Try again later; certificate checks remain enabled.": "安全なネットワーク接続が予期せず閉じられました。しばらくしてからもう一度お試しください。証明書の確認は有効のままです。",
@@ -243,6 +246,5 @@
   "← Back to YouGlish results": "← YouGlish の結果に戻る",
   "■ Stop": "■ 停止",
   "▶ Preview selection": "▶ 選択範囲をプレビュー",
-  "＋ Add to Download Queue": "＋ ダウンロードキューに追加",
-  "Play in app window ↗": "アプリのウィンドウで再生 ↗"
+  "＋ Add to Download Queue": "＋ ダウンロードキューに追加"
 }

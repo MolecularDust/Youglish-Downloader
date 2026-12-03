@@ -9,7 +9,8 @@
       "../docs/DEPENDENCIES.md": "DEPENDENCIES.md",
       "../docs/tool-manifest.json": "tool-manifest.json",
       "../LICENSES/": "LICENSES/",
-      "resources/cacert.pem": "resources/cacert.pem"
+      "resources/cacert.pem": "resources/cacert.pem",
+      "resources/yt-dlp-plugins/": "yt-dlp-plugins/"
     },
     "macOS": {
       "signingIdentity": "-"
