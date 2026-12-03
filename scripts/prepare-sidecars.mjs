@@ -79,7 +79,7 @@ for (const name of ["ffmpeg", "ffprobe", "deno"]) {
   const deps = spawnSync("otool", ["-L", src], { encoding: "utf8" });
   if (deps.status !== 0) throw Error(`Cannot inspect ${name}`);
   if (/\/opt\/homebrew|\/usr\/local/.test(deps.stdout))
-    throw Error(`${name} has non-system dynamic dependencies`);
+    throw Error(`${name} has non-system dynamic dependencies:\n${deps.stdout}${deps.stderr}`);
   copyFileSync(src, dst);
   chmodSync(dst, 0o755);
   const result = spawnSync("codesign", ["--force", "--sign", "-", dst], {
