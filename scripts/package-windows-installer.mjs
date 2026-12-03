@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, rmSync, unlinkSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, unlinkSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { buildRelease, run, stagePayload } from "./windows-payload.mjs";
 if (process.platform !== "win32" || !["x64", "arm64"].includes(process.arch))
@@ -18,7 +18,7 @@ const payload = resolve(".tools/installer/payload");
 rmSync(payload, { recursive: true, force: true });
 mkdirSync(payload, { recursive: true });
 stagePayload(payload);
-const version = "0.1.0";
+const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const outDir = resolve("dist-installer");
 mkdirSync(outDir, { recursive: true });
 const outFile = join(

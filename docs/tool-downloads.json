@@ -1,9 +1,9 @@
 [
   {
     "name": "yt-dlp",
-    "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp_macos.zip",
+    "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_macos.zip",
     "zip": true,
-    "sha256": "07e54b0865303c864006925913bce2604f8ee8cc6f18699bac9c309f9328a6d8",
+    "sha256": "43fc87fc581f64b48c366ce20b9cacb9c2949cc1ac4b9eca56fe25ac52dbb63b",
     "dir": "yt-dlp-dir",
     "executable": "yt-dlp_macos"
   },

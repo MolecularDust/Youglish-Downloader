@@ -16,11 +16,11 @@
     "asset": "deno-x86_64-pc-windows-msvc.zip"
   },
   {
-    "sha256": "35fa1c17eeead1f572072b134458788caf71c4a7fbce9e0bb2f3c41032959531",
-    "version": "N-128889-g88c46fce27 (BtbN autobuild-2026-11-13-12-43, win64-gpl)",
-    "url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-11-13-12-43/ffmpeg-N-128889-g88c46fce27-win64-gpl.zip",
+    "sha256": "047167f37bca024617b3d2cdb2b320138982cb909869db08dc29d4bf3068a7d5",
+    "version": "N-129461-ga2c031c450 (BtbN autobuild-2026-12-02-15-56, win64-gpl)",
+    "url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-12-02-15-56/ffmpeg-N-129461-ga2c031c450-win64-gpl.zip",
     "archive": true,
     "name": "ffmpeg",
-    "asset": "ffmpeg-N-128889-g88c46fce27-win64-gpl.zip"
+    "asset": "ffmpeg-N-129461-ga2c031c450-win64-gpl.zip"
   }
 ]

@@ -102,11 +102,13 @@ run("codesign", [
   join(staging, "YouGlish Downloader.app"),
 ]);
 symlinkSync("/Applications", join(staging, "Applications"));
-const image = join(temporary, "YouGlish Downloader_0.1.0_aarch64.dmg");
+const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+const imageName = `YouGlish-Downloader_${version}_aarch64.dmg`;
+const image = join(temporary, imageName);
 run("hdiutil", [
   "create",
   "-volname",
-  "TubeCutter",
+  "YouGlish Downloader",
   "-srcfolder",
   staging,
   "-format",
@@ -116,7 +118,7 @@ run("hdiutil", [
 run("hdiutil", ["verify", image]);
 const destination = resolve("src-tauri/target/release/bundle/dmg");
 mkdirSync(destination, { recursive: true });
-const finalImage = join(destination, "YouGlish Downloader_0.1.0_aarch64.dmg");
+const finalImage = join(destination, imageName);
 renameSync(image, finalImage);
 const hashes = {
   target: "aarch64-apple-darwin",
@@ -129,7 +131,7 @@ for (const name of ["video-downloader", "yt-dlp", "ffmpeg", "ffprobe", "deno"])
   hashes.files[name] = createHash("sha256")
     .update(readFileSync(pathOf(name)))
     .digest("hex");
-hashes.files["YouGlish Downloader_0.1.0_aarch64.dmg"] = createHash("sha256")
+hashes.files[imageName] = createHash("sha256")
   .update(readFileSync(finalImage))
   .digest("hex");
 writeFileSync(
