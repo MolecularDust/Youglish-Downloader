@@ -8,14 +8,14 @@
   {
     "name": "ffmpeg",
     "target": "x86_64-pc-windows-msvc",
-    "sha256": "3d65ab9cca95f0b1bba23c03ff52711675b132a1456dd6c75ba379ee89e5a6ed",
-    "version": "ffmpeg version N-128889-g88c46fce27-20261113 Copyright (c) 2000-2026 the FFmpeg developers"
+    "sha256": "d107b97531f8d47bd4e91d2097b5abcc5c48f7b8300705d7e0761d06f61114aa",
+    "version": "ffmpeg version N-129461-ga2c031c450-20261202 Copyright (c) 2000-2026 the FFmpeg developers"
   },
   {
     "name": "ffprobe",
     "target": "x86_64-pc-windows-msvc",
-    "sha256": "499f9f3d4948e6c74e5c83ea30a3b7c7248f79bfe4ae612b9aa7a405518f4334",
-    "version": "ffprobe version N-128889-g88c46fce27-20261113 Copyright (c) 2007-2026 the FFmpeg developers"
+    "sha256": "59248f109cd5dbd2e673a4fbd82f9aa532baaa33424e79533d65384228436487",
+    "version": "ffprobe version N-129461-ga2c031c450-20261202 Copyright (c) 2007-2026 the FFmpeg developers"
   },
   {
     "name": "deno",
