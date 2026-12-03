@@ -59,8 +59,8 @@ A desktop fork of TubeCutter for manually finding speech examples with the offic
 
 ## Download
 
-- **Windows:** [Download the latest release](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Choose an installer or portable ZIP for x64 or ARM64.
-- **macOS (Apple silicon):** [Download the macOS release](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
+- **Windows (x64 / ARM64):** [Download the latest release](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). The setup includes both normal installation and portable mode; no separate ZIP is needed.
+- **macOS (Apple silicon / Intel):** [Download the macOS release](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Choose the guided installer for Apple silicon or Intel, and follow its illustrated macOS security instructions.
 
 For Linux, [download an Ubuntu 24.04 x64 or ARM64 archive](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
@@ -104,6 +104,12 @@ Translations are maintained in `src/locales/<code>.json`, with the English text 
 
 The Rust toolchain version is pinned in `rust-toolchain.toml`; `rustup` installs it on first use. The `.app` includes yt-dlp, FFmpeg, FFprobe, Deno, and certificate resources. It is a local development build, not a notarized distribution release. Do not use the upstream release signing instructions or artifact hashes as verification of this fork. See `docs/PHONETIC_FORK_STATUS.md` for actual checks and limitations.
 
+## Playback and release packaging
+
+If the embedded player asks you to sign in although **Check playback** works, use **Play in app window ↗** beneath the selected video. It uses the same persistent YouTube window as the working account test. After Look Up, it opens at the padded In point; before timing lookup it opens the selected video's beginning. This is first-party playback, not an inline replacement for the widget's precise-preview controls.
+
+Release downloads use one OS-labelled naming scheme: Windows setup executables, guided macOS installer disk images, and Linux archives, each for its architecture. Windows portable mode is selected inside setup; separate portable ZIPs are not published. Both Mac release jobs call the illustrated installer builder, including its Privacy & Security shortcut. Installer layout is generated without Finder automation so hosted runners produce the same result.
+
 ## Integration references
 
 - YouGlish widget API: https://youglish.com/api/doc/js-api
@@ -137,7 +143,7 @@ npm run desktop
 
 Run native unit tests with `cargo test --manifest-path src-tauri/Cargo.toml`. Debug builds fall back to yt-dlp/FFmpeg found on `PATH` and print a warning when they do; release bundles use only the pinned sidecars.
 
-**Windows:** build the portable ZIP with `npm run package:portable` (Windows 11 x64, system WebView2). It includes all four media tools and uses an application-local Data folder. An optional NSIS installer is available via `npm run package:windows`. See [Windows instructions](docs/WINDOWS.md) for status, tested behavior, and remaining limits. macOS packaging commands remain macOS-only.
+**Windows:** build the setup with `npm run package:windows-installer`. It includes normal installation and portable mode in one executable, with pinned media tools and the app-local runtime. See [Windows instructions](docs/WINDOWS.md). macOS packaging commands remain macOS-only.
 
 ## Agent collaboration
 

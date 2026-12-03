@@ -59,8 +59,8 @@
 
 ## Загрузка
 
-- **Windows:** [Скачать последний выпуск](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Выберите обычную установку или portable-копию.
-- **macOS (Apple silicon):** [Скачать выпуск для macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
+- **Windows (x64 / ARM64):** [Скачать последний выпуск](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Установщик предлагает обычную установку и portable-режим; отдельный ZIP не нужен.
+- **macOS (Apple silicon / Intel):** [Скачать выпуск для macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Выберите установщик для Apple silicon или Intel и следуйте иллюстрированным инструкциям безопасности macOS.
 
 ## Настройте доступ к YouTube
 

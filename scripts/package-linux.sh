@@ -74,4 +74,4 @@ On Ubuntu 24.04, install libgtk-3-0t64 and libwebkit2gtk-4.1-0.
 FFmpeg binaries and corresponding source information:
 https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-02-15-56
 EOF
-tar -czf "dist-linux/YouGlish-Downloader_${version}_linux_${arch}.tar.gz" -C "$stage" "YouGlish Downloader"
+tar -czf "dist-linux/$(node scripts/release-names.mjs linux "$arch" "$version")" -C "$stage" "YouGlish Downloader"

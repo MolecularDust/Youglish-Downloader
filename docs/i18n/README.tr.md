@@ -59,8 +59,8 @@ Resmi YouGlish bileşeriyle konuşma örneklerini elle bulmak için TubeCutter�
 
 ## İndirme
 
-- **Windows:** [En son sürümü indirin](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Normal kurulum veya taşınabilir kopya seçin.
-- **macOS (Apple silicon):** [macOS sürümünü indirin](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
+- **Windows (x64 / ARM64):** [En son sürümü indirin](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Kurulum normal yükleme ve taşınabilir mod sunar; ayrı ZIP gerekmez.
+- **macOS (Apple silicon / Intel):** [macOS sürümünü indirin](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Apple silicon veya Intel yükleyicisini seçin ve resimli macOS güvenlik talimatlarını izleyin.
 
 ## YouTube erişimini ayarlayın
 

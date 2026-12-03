@@ -24,6 +24,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm test
+      - run: npm run test:packaging
       - run: npm run lint
   native:
     # Rust unit tests only. They need no media tools or network; the app is not built or signed here.
