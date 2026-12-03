@@ -60,7 +60,7 @@
 ## ดาวน์โหลด
 
 - **Windows:** [ดาวน์โหลดรุ่นล่าสุด](https://github.com/MolecularDust/Youglish-Downloader/releases/latest) เลือกการติดตั้งแบบปกติหรือสำเนาแบบพกพาได้
-- **macOS (Apple silicon):** [ดาวน์โหลดรุ่น macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos)
+- **macOS (Apple silicon):** [ดาวน์โหลดรุ่น macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest)
 
 ## ตั้งค่าการเข้าถึง YouTube
 

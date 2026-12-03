@@ -60,7 +60,7 @@ TubeCutter 的桌面分支，用于借助 YouGlish 官方小组件手动查找�
 ## 下载
 
 - **Windows：** [下载最新版本](https://github.com/MolecularDust/Youglish-Downloader/releases/latest)。可选择常规安装或便携版。
-- **macOS（Apple 芯片）：** [下载 macOS 版本](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos)。
+- **macOS（Apple 芯片）：** [下载 macOS 版本](https://github.com/MolecularDust/Youglish-Downloader/releases/latest)。
 
 ## 设置 YouTube 访问
 

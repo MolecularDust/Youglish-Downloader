@@ -60,7 +60,7 @@
 ## ダウンロード
 
 - **Windows：** [最新のリリースをダウンロード](https://github.com/MolecularDust/Youglish-Downloader/releases/latest)。通常のインストールかポータブル版を選べます。
-- **macOS（Apple silicon）：** [macOS 版をダウンロード](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos)。
+- **macOS（Apple silicon）：** [macOS 版をダウンロード](https://github.com/MolecularDust/Youglish-Downloader/releases/latest)。
 
 ## YouTube へのアクセスを設定
 

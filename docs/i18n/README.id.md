@@ -60,7 +60,7 @@ Fork desktop dari TubeCutter untuk mencari contoh ucapan secara manual dengan wi
 ## Unduh
 
 - **Windows:** [Unduh rilis terbaru](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Pilih instalasi biasa atau salinan portabel.
-- **macOS (Apple silicon):** [Unduh rilis macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos).
+- **macOS (Apple silicon):** [Unduh rilis macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
 ## Siapkan akses YouTube
 

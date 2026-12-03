@@ -60,7 +60,7 @@
 ## التنزيل
 
 - **Windows:** [نزّل أحدث إصدار](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). اختر التثبيت العادي أو نسخة محمولة.
-- **macOS (Apple silicon):** [نزّل إصدار macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos).
+- **macOS (Apple silicon):** [نزّل إصدار macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
 ## إعداد الوصول إلى YouTube
 

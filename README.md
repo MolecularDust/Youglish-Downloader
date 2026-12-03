@@ -59,8 +59,10 @@ A desktop fork of TubeCutter for manually finding speech examples with the offic
 
 ## Download
 
-- **Windows:** [Download the latest release](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Choose a regular install or a portable copy.
-- **macOS (Apple silicon):** [Download the macOS release](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos).
+- **Windows:** [Download the latest release](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Choose an installer or portable ZIP for x64 or ARM64.
+- **macOS (Apple silicon):** [Download the macOS release](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
+
+For Linux, [download an Ubuntu 24.04 x64 or ARM64 archive](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
 ## Set up YouTube access
 

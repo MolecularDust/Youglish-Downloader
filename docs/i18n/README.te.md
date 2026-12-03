@@ -60,7 +60,7 @@
 ## డౌన్‌లోడ్
 
 - **Windows:** [తాజా విడుదలను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). సాధారణ ఇన్‌స్టాల్ లేదా పోర్టబుల్ కాపీని ఎంచుకోండి.
-- **macOS (Apple silicon):** [macOS విడుదలను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos).
+- **macOS (Apple silicon):** [macOS విడుదలను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
 ## YouTube యాక్సెస్‌ను సెటప్ చేయండి
 

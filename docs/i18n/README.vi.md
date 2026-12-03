@@ -60,7 +60,7 @@ Phiên bản máy tính của TubeCutter để tìm thủ công các ví dụ v�
 ## Tải về
 
 - **Windows:** [Tải về bản phát hành mới nhất](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Chọn cài đặt thông thường hoặc bản sao portable.
-- **macOS (Apple silicon):** [Tải về bản phát hành macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos).
+- **macOS (Apple silicon):** [Tải về bản phát hành macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
 ## Thiết lập truy cập YouTube
 

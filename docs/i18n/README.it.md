@@ -60,7 +60,7 @@ Un fork desktop di TubeCutter per trovare manualmente esempi di parlato con il w
 ## Download
 
 - **Windows:** [Scarica l’ultima versione](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Scegli un’installazione normale o una copia portatile.
-- **macOS (Apple silicon):** [Scarica la versione per macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/tag/v0.3.0-macos).
+- **macOS (Apple silicon):** [Scarica la versione per macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
 ## Configura l’accesso a YouTube
 
