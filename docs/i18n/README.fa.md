@@ -59,8 +59,8 @@
 
 ## دانلود
 
-- **Windows:** [دانلود آخرین نسخه](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). نصب معمولی یا نسخهٔ قابل‌حمل را انتخاب کنید.
-- **macOS (Apple silicon):** [دانلود نسخهٔ macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
+- **Windows (x64 / ARM64):** [دانلود آخرین نسخه](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). نصب‌کننده نصب معمولی و حالت قابل‌حمل را ارائه می‌دهد؛ نیازی به ZIP جداگانه نیست.
+- **macOS (Apple silicon / Intel):** [دانلود نسخهٔ macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). نصب‌کننده Apple silicon یا Intel را انتخاب کنید و راهنمای تصویری امنیت macOS را دنبال کنید.
 
 ## راه‌اندازی دسترسی به یوتیوب
 

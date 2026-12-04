@@ -2,8 +2,8 @@
   {
     "name": "yt-dlp",
     "target": "aarch64-apple-darwin",
-    "sha256": "4f54eb67e4e96c7c3ffa49dd5deb81bc348bbb495080889b47d157d5c6d74443",
-    "version": "2026.08.19"
+    "sha256": "fae70018cfafec300fed62716b006a86b5ea306f15e4771c48338d8d3bc041d1",
+    "version": "2026.11.23"
   },
   {
     "name": "ffmpeg",

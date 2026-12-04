@@ -59,8 +59,8 @@ TubeCutter 的桌面分支，用于借助 YouGlish 官方小组件手动查找�
 
 ## 下载
 
-- **Windows：** [下载最新版本](https://github.com/MolecularDust/Youglish-Downloader/releases/latest)。可选择常规安装或便携版。
-- **macOS（Apple 芯片）：** [下载 macOS 版本](https://github.com/MolecularDust/Youglish-Downloader/releases/latest)。
+- **Windows (x64 / ARM64):** [下载最新版本](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). 安装程序提供普通安装和便携模式，无需单独的ZIP。
+- **macOS (Apple silicon / Intel):** [下载 macOS 版本](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). 选择Apple silicon或Intel安装程序，并按照图示完成macOS安全设置步骤。
 
 ## 设置 YouTube 访问
 

@@ -1,15 +1,8 @@
 import { spawnSync } from "node:child_process";
-import {
-  cpSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  renameSync,
-  symlinkSync,
-  writeFileSync,
-} from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { createHash } from "node:crypto";
+import { releaseName } from "./release-names.mjs";
 if (process.platform !== "darwin" || !["arm64", "x64"].includes(process.arch))
   throw Error("Packaging requires macOS on Apple Silicon or Intel.");
 const arch = process.arch === "arm64" ? "aarch64" : "x86_64";
@@ -18,6 +11,7 @@ function run(cmd, args, options = {}) {
   if (r.status !== 0) throw Error(`${cmd} failed (${r.status})`);
   return r;
 }
+run("python3", ["-m", "unittest", "discover", "-s", "tools/tests"]);
 run(process.execPath, ["scripts/prepare-sidecars.mjs"]);
 run(process.execPath, [
   "scripts/desktop.mjs",
@@ -27,7 +21,9 @@ run(process.execPath, [
   "--config",
   "src-tauri/tauri.bundle.conf.json",
 ]);
-const app = resolve("src-tauri/target/release/bundle/macos/YouGlish Downloader.app");
+const app = resolve(
+  "src-tauri/target/release/bundle/macos/YouGlish Downloader.app",
+);
 run(process.execPath, ["scripts/embed-yt-dlp.mjs", app]);
 const binaries = join(app, "Contents/MacOS");
 const ytDlp = join(app, "Contents/Resources/yt-dlp/yt-dlp_macos");
@@ -53,11 +49,9 @@ for (const name of [
   "ffprobe",
   "deno",
 ]) {
-  const details = spawnSync(
-    "codesign",
-    ["-dv", "--verbose=2", pathOf(name)],
-    { encoding: "utf8" },
-  );
+  const details = spawnSync("codesign", ["-dv", "--verbose=2", pathOf(name)], {
+    encoding: "utf8",
+  });
   if (
     details.status !== 0 ||
     !/flags=.*runtime/.test(details.stdout + details.stderr)
@@ -88,39 +82,16 @@ run(
   ["eval", 'console.log("Signed interpreter runtime: OK")'],
   { env: { ...process.env, DENO_V8_FLAGS: "--jitless" } },
 );
-mkdirSync(".tools", { recursive: true });
-const temporary = mkdtempSync(resolve(".tools/package-"));
-const staging = join(temporary, "image");
-mkdirSync(staging);
-cpSync(app, join(staging, "YouGlish Downloader.app"), {
-  recursive: true,
-  verbatimSymlinks: true,
-});
-run("codesign", [
-  "--verify",
-  "--deep",
-  "--strict",
-  join(staging, "YouGlish Downloader.app"),
-]);
-symlinkSync("/Applications", join(staging, "Applications"));
-const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-const imageName = `YouGlish-Downloader_${version}_${arch}.dmg`;
-const image = join(temporary, imageName);
-run("hdiutil", [
-  "create",
-  "-volname",
-  "YouGlish Downloader",
-  "-srcfolder",
-  staging,
-  "-format",
-  "UDZO",
-  image,
-]);
-run("hdiutil", ["verify", image]);
-const destination = resolve("src-tauri/target/release/bundle/dmg");
-mkdirSync(destination, { recursive: true });
-const finalImage = join(destination, imageName);
-renameSync(image, finalImage);
+const { version } = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+);
+const imageName = releaseName("darwin", process.arch, version);
+run("bash", ["tools/installer/make_installer.sh", app]);
+const finalImage = resolve(
+  "src-tauri/target/release/bundle/installer",
+  imageName,
+);
+run("hdiutil", ["verify", finalImage]);
 const hashes = {
   target: `${arch}-apple-darwin`,
   signing: "ad-hoc hardened runtime",

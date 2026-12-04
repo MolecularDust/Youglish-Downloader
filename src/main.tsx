@@ -813,6 +813,22 @@ function App() {
             <div className="external-video-actions">
               <button
                 onClick={() =>
+                  act(async () => {
+                    send("pause");
+                    await invoke("youtube_playback_window", {
+                      videoId: candidate,
+                      start:
+                        video?.id === candidate
+                          ? Math.max(0, start - padding)
+                          : 0,
+                    });
+                  })
+                }
+              >
+                {t("Play in app window ↗")}
+              </button>
+              <button
+                onClick={() =>
                   act(() =>
                     invoke("open_youtube", {
                       url: `https://www.youtube.com/watch?v=${candidate}`,

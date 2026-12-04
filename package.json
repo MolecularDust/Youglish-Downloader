@@ -1,7 +1,7 @@
 {
   "name": "youglish-downloader",
   "private": true,
-  "version": "0.3.1",
+  "version": "0.3.2",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -19,7 +19,8 @@
     "package:windows": "npm run prepare:sidecars && node scripts/desktop.mjs build --bundles nsis --config src-tauri/tauri.windows.conf.json",
     "package:installer": "bash tools/installer/make_installer.sh",
     "i18n:check": "node scripts/i18n.mjs check",
-    "readme:check": "node scripts/readme-languages.mjs --check"
+    "readme:check": "node scripts/readme-languages.mjs --check",
+    "test:packaging": "node --test scripts/release-names.test.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.8",

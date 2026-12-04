@@ -59,8 +59,8 @@ YouGlish-এর আধিকারিক উইজেট দিয়ে বক�
 
 ## ডাউনলোড
 
-- **Windows:** [সর্বশেষ রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/Youglish-Downloader/releases/latest)। স্বাভাবিক ইনস্টল বা পোর্টেবল কপি বেছে নিন।
-- **macOS (Apple silicon):** [macOS রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/Youglish-Downloader/releases/latest)।
+- **Windows (x64 / ARM64):** [সর্বশেষ রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). ইনস্টলারে সাধারণ ইনস্টল ও পোর্টেবল মোড দুটোই আছে; আলাদা ZIP দরকার নেই।
+- **macOS (Apple silicon / Intel):** [macOS রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Apple silicon বা Intel ইনস্টলার বেছে নিয়ে macOS নিরাপত্তার সচিত্র নির্দেশনা অনুসরণ করুন।
 
 ## YouTube অ্যাক্সেস সেট করুন
 

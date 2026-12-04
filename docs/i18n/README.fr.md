@@ -59,8 +59,8 @@ Une version bureau de TubeCutter pour trouver manuellement des exemples de parol
 
 ## Téléchargement
 
-- **Windows :** [Télécharger la dernière version](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Choisissez une installation classique ou une copie portable.
-- **macOS (Apple silicon) :** [Télécharger la version macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
+- **Windows (x64 / ARM64):** [Télécharger la dernière version](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Le programme propose une installation classique et un mode portable ; aucun ZIP séparé n’est nécessaire.
+- **macOS (Apple silicon / Intel):** [Télécharger la version macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Choisissez l’installateur pour Apple silicon ou Intel et suivez les instructions illustrées de sécurité macOS.
 
 ## Configurer l’accès à YouTube
 

@@ -59,8 +59,8 @@
 
 ## 다운로드
 
-- **Windows:** [최신 릴리스 다운로드](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). 일반 설치 또는 포터블 복사본을 선택하세요.
-- **macOS (Apple silicon):** [macOS 릴리스 다운로드](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
+- **Windows (x64 / ARM64):** [최신 릴리스 다운로드](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). 설치 프로그램에서 일반 설치와 휴대용 모드를 선택할 수 있어 별도 ZIP이 필요 없습니다.
+- **macOS (Apple silicon / Intel):** [macOS 릴리스 다운로드](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Apple silicon 또는 Intel용 설치 프로그램을 선택하고 그림으로 된 macOS 보안 안내를 따르세요.
 
 ## YouTube 접근 설정
 

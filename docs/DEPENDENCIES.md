@@ -53,3 +53,13 @@ The portable build includes the app-local x64 or ARM64 Microsoft VC143/VC145 red
 Windows media processes start suspended, join a kill-on-close Job Object, then resume. Job membership includes media descendants. Pause/resume uses the Windows native process suspend/resume functions on job members; cancel terminates the job. The owning guard closes the job on failure, normal completion, or app exit. No shell command is used to execute media tools. File reveal uses Explorer with a structured argument.
 
 Portable mode is enabled by portable.marker next to the executable. Settings, caption cache, media temp and Deno cache use Data there. WebView2's user-data directory is Data/WebView2. External browser profiles stay in the OS locations and imported cookie files stay at the selected paths. Cookies are never copied into settings. Chromium browser cookie encryption or locked profiles may prevent extraction; close the browser or explicitly import a Netscape cookies file. No elevation or encryption bypass is attempted.
+
+## Guided installer build tools
+
+Mac disk-image layout uses build-only `dmgbuild 1.6.5`, `ds_store 1.3.1`, and `mac_alias 2.2.2` (MIT licences), pinned in `tools/installer/requirements.txt` and installed into the ignored `.tools/installer-python` environment. They generate Finder layout metadata without interactive Finder automation and are not bundled into the application. The Settings shortcut remains a native Finder alias to Apple's own Security preference pane.
+
+## macOS subtitle network adapter
+
+The bundled `yt-dlp-plugins/youglish` adapter keeps YouTube subtitle requests on the app's existing standard HTTP handler preference. With pinned yt-dlp 2026.11.23, the extractor sets a curl transport hint on subtitle tracks; on the reproduced macOS configuration that curl runtime failed DNS resolution even though metadata loaded. The adapter removes only that subtitle transport hint, preserving URLs, headers, account cookies, proxies, TLS verification, media formats and upstream errors. Only this bundled plugin directory is loaded on macOS; Windows and Linux retain their existing handling.
+
+Reference: https://github.com/yt-dlp/yt-dlp/blob/2026.11.23/yt_dlp/extractor/youtube/_video.py and https://github.com/yt-dlp/yt-dlp#developing-plugins . This fixes caption retrieval; it does not change the separate embedded YouTube player's sign-in behavior. Regression checks: `python3 -m unittest discover -s tools/tests`.

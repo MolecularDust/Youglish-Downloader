@@ -59,8 +59,8 @@ Eine Desktop-Variante von TubeCutter zum manuellen Finden von Sprachbeispielen m
 
 ## Herunterladen
 
-- **Windows:** [Neueste Version herunterladen](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Wählen Sie eine reguläre Installation oder eine portable Kopie.
-- **macOS (Apple silicon):** [macOS-Version herunterladen](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
+- **Windows (x64 / ARM64):** [Neueste Version herunterladen](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Das Setup bietet Installation und portablen Modus; eine separate ZIP-Datei ist nicht nötig.
+- **macOS (Apple silicon / Intel):** [macOS-Version herunterladen](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Wähle das Installationsprogramm für Apple silicon oder Intel und folge den bebilderten macOS-Sicherheitshinweisen.
 
 ## YouTube-Zugriff einrichten
 

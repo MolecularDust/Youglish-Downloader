@@ -158,19 +158,28 @@ mod network_tests {
     use super::*;
     #[test]
     #[ignore = "Requires network access and pinned media tools"]
-    fn windows_public_caption_workflow() {
+    fn public_caption_workflow() {
         let cache =
             std::env::temp_dir().join(format!("youglish-caption-smoke-{}", uuid::Uuid::new_v4()));
         let diagnostics = std::env::temp_dir().join(format!("yg-diag-{}", uuid::Uuid::new_v4()));
         crate::diagnostics::initialize(diagnostics.clone());
+        let video_id = std::env::var("YOUGLISH_TEST_VIDEO_ID").unwrap_or_else(|_| "H14bBuluwB8".into());
         let (result, _) = retrieve(
-            "https://www.youtube.com/watch?v=H14bBuluwB8".into(),
+            format!("https://www.youtube.com/watch?v={video_id}"),
             "en".into(),
             Settings::default(),
             cache.clone(),
         )
         .unwrap();
-        assert!(!result["track"]["cues"].as_array().unwrap().is_empty());
+        assert_eq!(result["video"]["id"], video_id);
+        let cues = result["track"]["cues"].as_array().unwrap();
+        assert!(!cues.is_empty());
+        for cue in cues {
+            assert!(cue["start"].as_f64().unwrap().is_finite());
+            assert!(cue["end"].as_f64().unwrap() > cue["start"].as_f64().unwrap());
+            assert!(!cue["text"].as_str().unwrap().trim().is_empty());
+        }
+        println!("Public caption result: {}, {} cues", result["video"]["title"], cues.len());
         assert_eq!(std::fs::read_dir(&cache).unwrap().count(), 0);
         std::fs::remove_dir(cache).unwrap();
         let log = std::fs::read_to_string(diagnostics.join("media.jsonl")).unwrap();

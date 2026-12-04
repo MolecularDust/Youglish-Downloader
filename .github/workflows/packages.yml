@@ -54,9 +54,14 @@ jobs:
           bash scripts/package-linux.sh
       - if: runner.os == 'Windows'
         run: |
-          npm run package:portable
+          npm run package:windows-installer
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          npm run package:windows
+          $setup = Get-ChildItem dist-installer/*.exe | Select-Object -First 1
+          $destination = Join-Path $env:RUNNER_TEMP 'YouGlish-portable-smoke'
+          $process = Start-Process -FilePath $setup.FullName -ArgumentList '/S', '/PORTABLE=1', "/D=$destination" -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw 'Portable setup smoke test failed' }
+          if (!(Test-Path "$destination/portable.marker")) { throw 'Setup did not select portable mode' }
+          if (!(Test-Path "$destination/YouGlish Downloader.exe")) { throw 'Portable application is missing' }
       - if: runner.os == 'macOS'
         run: |
           node scripts/install-tools.mjs
@@ -67,15 +72,14 @@ jobs:
           name: ${{ matrix.platform }}
           if-no-files-found: error
           path: |
-            dist-portable/*.zip
-            src-tauri/target/release/bundle/nsis/*.exe
+            dist-installer/*.exe
       - uses: actions/upload-artifact@v4
         if: runner.os == 'macOS'
         with:
           name: ${{ matrix.platform }}
           if-no-files-found: error
           path: |
-            src-tauri/target/release/bundle/dmg/*.dmg
+            src-tauri/target/release/bundle/installer/*.dmg
             .tools/ffmpeg-macos-intel/sources/*.tar.gz
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux'

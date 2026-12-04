@@ -1,6 +1,6 @@
 # Windows builds and portable use
 
-Windows x64 and ARM64 are supported on the shared codebase. The portable ZIP and optional NSIS installer build on Windows 11 x64 and ARM64.
+Windows x64 and ARM64 are supported on the shared codebase. One setup executable per architecture provides normal installation and portable mode on Windows 11 x64 and ARM64.
 
 ## Status
 
@@ -37,46 +37,13 @@ npm run desktop
 
 The scripts dispatch to Windows implementations on win32; the Apple Silicon installer, sidecar signing, and macOS packaging are unchanged. Both Windows x64 and ARM64 are supported natively; other architectures are rejected explicitly.
 
-## Portable ZIP (preferred)
-
-```powershell
-npm run package:portable
-```
-
-Output: `dist-portable/YouGlish-Downloader-Windows-Portable.zip` (x64) or `dist-portable/YouGlish-Downloader-Windows-Portable-ARM64.zip` (ARM64).
-
-Extract the entire ZIP into any writable directory, then run `YouGlish Downloader.exe`. No installation, administrator token, Node.js, Rust, or separately installed media tools are needed. Windows 11 (x64 or ARM64) and the system WebView2 runtime are required; the portable build never installs WebView2. Extract before running; do not launch from inside the ZIP.
-
-The ZIP includes the app, yt-dlp.exe, ffmpeg.exe, ffprobe.exe, deno.exe, the certificate store, licenses and notices, exact tool versions and hashes, and app-local Microsoft CRT DLLs. Build inputs are pinned and verified against upstream SHA-256 digests. ZIP entries are sorted with fixed timestamps, and each build stages fresh files, so an earlier runtime Data folder is never included. Byte-for-byte reproducibility across different compiler installations is not claimed.
-
-`portable.marker` next to the executable enables portable data paths:
-
-- `Data/settings.json`: application settings, including selected paths and browser choice.
-- `Data/Cache/captions`: per-request temporary caption metadata, removed after each request.
-- `Data/WebView2`: embedded WebView browsing and session data.
-- `Data/Temp` and `Data/Deno`: media-process temporary files and the Deno cache.
-- `Data/Diagnostics/media.jsonl`: safe media diagnostics, rotated at about 1 MiB into `media.previous.jsonl`.
-- Downloads and their staging folders use the selected download destination. Publishing also works on filesystems without hard links, such as exFAT/FAT USB storage.
-
-Move the whole app folder, including Data, with the app closed. Saved absolute download and imported-cookie paths may need to be selected again after a drive-letter change. A nonwritable portable directory is reported rather than requesting elevation. Windows and WebView2 may still keep system-level runtime and diagnostic state; this is not a claim of zero OS writes.
-
-External browser profiles and credentials stay in the browser's normal OS locations. Choosing a browser only authorizes yt-dlp's existing cookie extraction; cookies are never copied into settings. Close all browser windows and background processes before extraction. A database-copy failure (for example, a sharing violation) is reported separately from a decryption failure. Chromium's Windows cookie encryption can prevent extraction; import a Netscape cookies file if needed. Cookie decryption and OS security protections are never bypassed.
-
-Diagnostics contain only allowlisted codes, flags, and tool version labels. They never contain raw output, URLs, cookies, paths, proxy addresses, or IP addresses.
-
-## Native behavior
-
-Windows media processes use Job Objects with kill-on-close ownership. Processes start suspended, are assigned to the job, and then resume. Descendants stay owned for cancellation and exit cleanup. Pause and resume suspend and resume job-member processes through the native Windows API. The running process is kept, so a long pause can still expire server connections. These controls don't persist across app restarts.
-
-Windows resolves `.exe` media tools next to the app, bundled certificates under resources, and common per-user and system browser executable locations. Completed files are revealed in Explorer. macOS keeps Unix process groups and Finder reveal. Filename validation also rejects Windows reserved device names and invalid characters.
-
 ## Setup installer (recommended for users)
 
 ```powershell
 npm run package:windows-installer
 ```
 
-This creates `dist-installer/YouGlish-Downloader-Setup_0.3.1_x64.exe` (on x64) or `dist-installer/YouGlish-Downloader-Setup_0.3.1_arm64.exe` (on ARM64). The setup asks the user to choose one of two options:
+This creates `dist-installer/YouGlish-Downloader_0.3.2_Windows_x64_Setup.exe` (on x64) or `dist-installer/YouGlish-Downloader_0.3.2_Windows_ARM64_Setup.exe` (on ARM64). The setup asks the user to choose one of two options:
 
 - **Install normally:** installs to `%LOCALAPPDATA%\Programs\YouGlish Downloader` with a Start menu shortcut and an entry in Apps & features. No administrator rights are needed. Uninstalling removes the program but not the user's settings and caches in AppData.
 - **Portable:** copies the program into `Documents\YouGlish Downloader Portable` (or a folder the user chooses). It writes `portable.marker`, so settings and caches stay beside the program. Nothing is added to the Start menu or registry.
@@ -85,13 +52,7 @@ Silent options for scripted installs: `Setup.exe /S` installs normally, and `Set
 
 The setup doesn't install WebView2. Windows 11 includes it; a machine without it needs the runtime installed first.
 
-## Portable ZIP (alternative)
-
-```powershell
-npm run package:portable
-```
-
-This creates `dist-portable/YouGlish-Downloader-Windows-Portable.zip` (x64) or `dist-portable/YouGlish-Downloader-Windows-Portable-ARM64.zip` (ARM64). Extract it anywhere writable and run the program. It contains the same files as the setup's portable option.
+Separate portable ZIPs are not published; choose Portable inside setup.
 
 ## Redistribution
 

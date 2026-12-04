@@ -59,8 +59,8 @@
 
 ## డౌన్‌లోడ్
 
-- **Windows:** [తాజా విడుదలను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). సాధారణ ఇన్‌స్టాల్ లేదా పోర్టబుల్ కాపీని ఎంచుకోండి.
-- **macOS (Apple silicon):** [macOS విడుదలను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
+- **Windows (x64 / ARM64):** [తాజా విడుదలను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). ఇన్‌స్టాలర్‌లో సాధారణ ఇన్‌స్టాలేషన్, పోర్టబుల్ మోడ్ రెండూ ఉన్నాయి; ప్రత్యేక ZIP అవసరం లేదు.
+- **macOS (Apple silicon / Intel):** [macOS విడుదలను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Apple silicon లేదా Intel ఇన్‌స్టాలర్‌ను ఎంచుకుని చిత్రాలతో ఉన్న macOS భద్రతా సూచనలను అనుసరించండి.
 
 ## YouTube యాక్సెస్‌ను సెటప్ చేయండి
 

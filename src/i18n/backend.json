@@ -104,5 +104,7 @@
   "Could not reveal file",
   "No supplied or original automatic captions in this language. Translations are not used.",
   "Portable application directory is not writable. Move the entire folder to a writable directory.",
-  "Connect YouTube in Account & Settings first, then select your channel. No signed-in YouTube cookies were found."
+  "Connect YouTube in Account & Settings first, then select your channel. No signed-in YouTube cookies were found.",
+  "The media server address could not be resolved. Check your DNS, VPN, and proxy settings.",
+  "Bundled subtitle networking support is missing. Reinstall the app."
 ]

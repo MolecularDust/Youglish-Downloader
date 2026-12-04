@@ -59,8 +59,8 @@ Uma versão para desktop do TubeCutter para encontrar manualmente exemplos de fa
 
 ## Download
 
-- **Windows:** [Baixe a versão mais recente](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Escolha uma instalação normal ou uma cópia portátil.
-- **macOS (Apple silicon):** [Baixe a versão para macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
+- **Windows (x64 / ARM64):** [Baixe a versão mais recente](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). O instalador oferece instalação normal e modo portátil; não é necessário um ZIP separado.
+- **macOS (Apple silicon / Intel):** [Baixe a versão para macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Escolha o instalador para Apple silicon ou Intel e siga as instruções ilustradas de segurança do macOS.
 
 ## Configure o acesso ao YouTube
 
