@@ -1,7 +1,7 @@
 {
   "name": "youglish-downloader",
   "private": true,
-  "version": "0.3.2",
+  "version": "0.3.3",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -25,7 +25,8 @@
     "build:worker": "node scripts/electron.mjs worker",
     "build:electron": "node scripts/electron.mjs build",
     "package:electron": "node scripts/electron.mjs package",
-    "test:electron": "node --test electron/*.test.mjs"
+    "test:electron": "node --test electron/*.test.mjs",
+    "package:tauri": "node scripts/package-macos-tauri.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.8",

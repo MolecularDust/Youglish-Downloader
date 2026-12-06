@@ -1,4 +1,4 @@
-# Electron migration preview
+# Electron desktop runtime
 
 Electron 45.6.1 runs the existing React interface in bundled Chromium. The download queue, validation, subtitle matching support, metadata cache, media verification and staged publication reuse the Rust engine. A headless `youglish-worker` binary replaces the Tauri host for this build; it has no Tauri/WebView dependencies.
 
@@ -24,6 +24,14 @@ npm run package:electron -- --dir
 The unpacked macOS preview is `dist-electron/mac-arm64/YouGlish Downloader Electron.app` on Apple silicon (`mac` on Intel). Windows builds wrap the native unpacked payload in the guided NSIS installer; `--dir` produces `dist-electron/win-unpacked` for local checks. The Windows CRT staging shares the existing Windows payload implementation and requires Visual Studio redistributables. These are native builds: passing an architecture flag does not cross-compile the worker or media tools. Linux Electron media packaging is not implemented.
 
 `YOUGLISH_TOOL_CACHE` can point at an existing checkout's `.tools` folder on the same OS/architecture. Staging then reads its prepared `src-tauri/binaries`, `src-tauri/yt-dlp-macos` and tool manifest, verifies executable hashes, and copies them into this checkout's ignored `.tools/electron/media`. It never uses that checkout's application/profile or changes its files. Normal builds use the current checkout's prepared tools.
+
+## Guided macOS installers
+
+`npm run package` now builds the Electron app, verifies signatures, runs disposable-profile startup and account-navigation checks, and wraps the result in the existing illustrated PKG/DMG installer. Apple silicon and Intel are built natively. The installer derives its CPU architecture and minimum macOS version from the actual payload; Electron 45.6.1 requires macOS 13.0. It refuses to overwrite a running copy instead of terminating it. The installed filename remains `/Applications/YouGlish Downloader.app`; the Electron profile identifier is unchanged, so previous Electron sign-ins remain available.
+
+Outputs are under `src-tauri/target/release/bundle/installer/`, retaining the existing release naming convention. `npm run package:tauri` retains the old macOS build path. The earlier Tauri release and `codex/tauri-backup` branch remain available for older macOS systems.
+
+Release 0.3.3 updates macOS only. Its release notes link to the current Windows download in 0.3.2 without copying, replacing, or restoring other platform assets. Windows/Linux package scripts remain Tauri pending their separate migration.
 
 ## Profiles and authentication
 
@@ -74,10 +82,10 @@ To build a correction without replacing an earlier bundle, use `npm run package:
 
 ## Release gates
 
-macOS Apple silicon has been tested locally. Windows, Intel macOS, interactive Google sign-in, session persistence across user sign-in, real subtitle/download requests with an account, and the custom installer migration still require acceptance testing. Chromium playback success does not establish that Google permits a particular embedded sign-in flow. The preview does not spoof browser identity or bypass account restrictions.
+The corrected Electron app, including Google → YouTube connection, was confirmed working by the user on Apple silicon. Intel macOS gets native package/startup checks in CI; that does not establish interactive Intel account behavior. Windows/Linux Electron runtime and installer acceptance remain separate work. The app does not spoof browser identity or bypass account restrictions.
 
 The macOS preview is ad-hoc signed, without notarization or hardened runtime on Electron itself. Ad-hoc Electron frameworks have no Team ID: enabling library validation prevents launch. The preview keeps the main app free of the library-validation exception; a production Developer-ID build must enable hardened runtime and complete notarization. Electron/V8 receives a JIT entitlement. Media executables retain hardened runtime without JIT; only the separate yt-dlp Python executable receives the existing repository's library-validation exception. Production signing and update/release workflows remain future work.
 
 The pinned electron-builder dependency currently brings moderate development-tool advisories through glob/minimatch. Compatible audit fixes have been applied and tar is overridden to patched 8.1.3. No high/critical advisories remained at validation time. Recheck before release; do not blindly force a builder downgrade.
 
-Published release/install scripts remain on Tauri while this preview is reviewed. Do not remove the fallback or change the shared application identifier until the migration's platform and authentication checks pass.
+macOS publication uses the guided Electron installer. Windows/Linux release scripts retain Tauri. Preserve the fallback branch and the independent Electron application identifier.

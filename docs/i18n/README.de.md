@@ -62,6 +62,10 @@ Eine Desktop-Variante von TubeCutter zum manuellen Finden von Sprachbeispielen m
 - **Windows (x64 / ARM64):** [Neueste Version herunterladen](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Das Setup bietet Installation und portablen Modus; eine separate ZIP-Datei ist nicht nötig.
 - **macOS (Apple silicon / Intel):** [macOS-Version herunterladen](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Wähle das Installationsprogramm für Apple silicon oder Intel und folge den bebilderten macOS-Sicherheitshinweisen.
 
+## Electron-Desktopversion
+
+Die macOS-Installationsprogramme der Version 0.3.3 verwenden Electron und benötigen macOS 13 oder neuer. Die Tauri-Version bleibt im Branch `codex/tauri-backup` erhalten; zur Entwicklung dient `npm run desktop:tauri`.
+
 ## YouTube-Zugriff einrichten
 
 1. Öffnen Sie die App und klicken Sie auf **Account & Settings**.

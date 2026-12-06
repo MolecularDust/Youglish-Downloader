@@ -62,7 +62,12 @@ jobs:
           if ($process.ExitCode -ne 0) { throw 'Portable setup smoke test failed' }
           if (!(Test-Path "$destination/portable.marker")) { throw 'Setup did not select portable mode' }
           if (!(Test-Path "$destination/YouGlish Downloader.exe")) { throw 'Portable application is missing' }
-      - if: runner.os == 'macOS'
+      - name: Build and verify guided Electron macOS installer
+        if: runner.os == 'macOS'
+        # electron-builder otherwise skips even our fixed ad-hoc identity on PRs.
+        # No certificate/key is configured; this does not enable artifact publication.
+        env:
+          CSC_FOR_PULL_REQUEST: 'true'
         run: |
           node scripts/install-tools.mjs
           npm run package

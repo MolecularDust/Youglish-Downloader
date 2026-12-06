@@ -62,6 +62,10 @@ YouGlish-এর আধিকারিক উইজেট দিয়ে বক�
 - **Windows (x64 / ARM64):** [সর্বশেষ রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). ইনস্টলারে সাধারণ ইনস্টল ও পোর্টেবল মোড দুটোই আছে; আলাদা ZIP দরকার নেই।
 - **macOS (Apple silicon / Intel):** [macOS রিলিজ ডাউনলোড করুন](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Apple silicon বা Intel ইনস্টলার বেছে নিয়ে macOS নিরাপত্তার সচিত্র নির্দেশনা অনুসরণ করুন।
 
+## Electron ডেস্কটপ সংস্করণ
+
+macOS-এর 0.3.3 ইনস্টলারগুলো Electron ব্যবহার করে এবং macOS 13 বা পরবর্তী সংস্করণ প্রয়োজন। Tauri সংস্করণটি `codex/tauri-backup` ব্রাঞ্চে সংরক্ষিত আছে; ডেভেলপমেন্টের জন্য `npm run desktop:tauri` ব্যবহার করুন।
+
 ## YouTube অ্যাক্সেস সেট করুন
 
 1. অ্যাপ খুলুন এবং **Account & Settings** ক্লিক করুন।
