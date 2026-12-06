@@ -62,7 +62,8 @@ jobs:
           if ($process.ExitCode -ne 0) { throw 'Portable setup smoke test failed' }
           if (!(Test-Path "$destination/portable.marker")) { throw 'Setup did not select portable mode' }
           if (!(Test-Path "$destination/YouGlish Downloader.exe")) { throw 'Portable application is missing' }
-      - if: runner.os == 'macOS'
+      - name: Build and verify guided Electron macOS installer
+        if: runner.os == 'macOS'
         run: |
           node scripts/install-tools.mjs
           npm run package

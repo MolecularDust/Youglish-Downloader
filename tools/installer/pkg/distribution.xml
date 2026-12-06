@@ -4,12 +4,12 @@
     <welcome file="welcome.html" mime-type="text/html"/>
     <readme file="readme.html" mime-type="text/html"/>
     <conclusion file="conclusion.html" mime-type="text/html"/>
-    <options customize="never" require-scripts="false" hostArchitectures="arm64"/>
+    <options customize="never" require-scripts="false" hostArchitectures="@HOST_ARCH@"/>
     <!-- Only "this Mac": no choosing a disk or a folder, it goes to Applications. -->
     <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
     <volume-check>
         <allowed-os-versions>
-            <os-version min="11.0"/>
+            <os-version min="@MIN_MACOS@"/>
         </allowed-os-versions>
     </volume-check>
     <choices-outline>

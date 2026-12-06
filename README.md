@@ -64,11 +64,11 @@ A desktop fork of TubeCutter for manually finding speech examples with the offic
 
 For Linux, [download an Ubuntu 24.04 x64 or ARM64 archive](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
-## Electron migration preview
+## Electron desktop runtime
 
 `npm run desktop` now starts the Electron build with the existing React interface and a separate Rust media worker. It uses its own profile, preferences and YouTube session; existing Tauri app data is preserved. See [Electron setup, validation and remaining release work](docs/ELECTRON.md).
 
-The published releases and existing installer commands still build Tauri while the Electron preview is validated. Use `npm run desktop:tauri` to continue developing that version.
+The macOS 0.3.3 installers use Electron on Apple silicon and Intel (macOS 13 or later). Windows and Linux downloads remain the existing 0.3.2 Tauri packages until those installers migrate. The complete Tauri version is preserved on `codex/tauri-backup`; `npm run desktop:tauri` retains its development path.
 
 ## Set up YouTube access
 
