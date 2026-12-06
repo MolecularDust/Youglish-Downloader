@@ -13,5 +13,6 @@ fn main() {
     println!("cargo:rustc-env=YG_BUILD={hash}{}", if dirty { "+dirty" } else { "" });
     println!("cargo:rerun-if-changed=../.git/HEAD");
     println!("cargo:rerun-if-changed=../.git/index");
+    #[cfg(feature = "tauri-shell")]
     tauri_build::build()
 }

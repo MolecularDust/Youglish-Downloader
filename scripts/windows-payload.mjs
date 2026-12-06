@@ -52,6 +52,10 @@ export function stagePayload(stage) {
   ])
     copyFileSync(`docs/${name}`, join(stage, name));
   copyFileSync("LICENSE", join(stage, "LICENSE"));
+  stageCrt(stage);
+}
+
+export function stageCrt(stage) {
   // Ship the Microsoft redistributable app-local CRT, so no runtime installer/admin is needed.
   const archFilter = process.arch === "arm64" ? "arm64" : "x64";
   const ps = `$ErrorActionPreference='Stop'

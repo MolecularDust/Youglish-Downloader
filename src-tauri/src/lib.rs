@@ -16,7 +16,11 @@ use std::{
     process::Stdio,
     sync::{Arc, Mutex},
 };
-use tauri::{Emitter, Manager, State};
+mod runtime;
+#[cfg(feature = "electron-worker")]
+mod worker;
+use crate::runtime as shell;
+use shell::{Emitter, Manager, State};
 struct Backend {
     settings: Mutex<Settings>,
     jobs: Arc<Mutex<HashMap<String, Job>>>,
@@ -25,7 +29,7 @@ struct Backend {
     analyzer: Arc<Mutex<Option<u32>>>,
     metadata: Arc<metadata::MetadataCache>,
 }
-fn settings_path(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+fn settings_path(app: &shell::AppHandle) -> Result<PathBuf, String> {
     let p = if platform::portable() {
         platform::data_dir()?
     } else {
@@ -141,18 +145,18 @@ fn safe_error(text: &str) -> String {
         "Media operation failed. Check connectivity, video availability, and media tool versions. No automatic whole-video fallback was attempted.".into()
     }
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn installed_browsers() -> Vec<String> {
     platform::installed_browsers()
 }
 
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn get_settings(s: State<Backend>) -> Settings {
     s.settings.lock().unwrap_or_else(|e| e.into_inner()).clone()
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn save_settings(
-    app: tauri::AppHandle,
+    app: shell::AppHandle,
     s: State<Backend>,
     settings: Settings,
 ) -> Result<(), String> {
@@ -165,7 +169,8 @@ fn save_settings(
     *s.settings.lock().unwrap_or_else(|e| e.into_inner()) = settings;
     Ok(())
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
 async fn pick_folder() -> Option<String> {
     rfd::AsyncFileDialog::new()
         .set_title("Choose download destination")
@@ -173,7 +178,8 @@ async fn pick_folder() -> Option<String> {
         .await
         .map(|f| f.path().to_string_lossy().into_owned())
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
 async fn pick_cookies() -> Option<String> {
     rfd::AsyncFileDialog::new()
         .set_title("Import Netscape cookies file")
@@ -182,9 +188,9 @@ async fn pick_cookies() -> Option<String> {
         .await
         .map(|f| f.path().to_string_lossy().into_owned())
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 async fn caption_track(
-    app: tauri::AppHandle,
+    app: shell::AppHandle,
     url: String,
     language: String,
     s: State<'_, Backend>,
@@ -201,7 +207,7 @@ async fn caption_track(
     .join("captions");
 
     let (value, raw) =
-        tauri::async_runtime::spawn_blocking(move || captions::retrieve(url, language, settings, cache))
+        shell::async_runtime::spawn_blocking(move || captions::retrieve(url, language, settings, cache))
             .await
             .map_err(|_| "Caption worker stopped".to_string())??;
     // Keep the full metadata so the download of this video can skip extracting it again.
@@ -210,13 +216,13 @@ async fn caption_track(
     }
     Ok(value)
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn player_origin(s: State<Backend>) -> String {
     s.origin.clone()
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 async fn analyze(
-    app: tauri::AppHandle,
+    app: shell::AppHandle,
     url: String,
     s: State<'_, Backend>,
 ) -> Result<serde_json::Value, String> {
@@ -232,7 +238,7 @@ async fn analyze(
         *active = Some(0);
     }
     let process = analyzer.clone();
-    let result=tauri::async_runtime::spawn_blocking(move || ->Result<serde_json::Value,String> {
+    let result=shell::async_runtime::spawn_blocking(move || ->Result<serde_json::Value,String> {
         let mut command=base(&settings)?;
         command.args(["--dump-single-json","--skip-download","--",&normalized]).stdout(Stdio::piped()).stderr(Stdio::piped());
         let child=platform::spawn(&mut command).map_err(|_|"Cannot start yt-dlp")?;
@@ -249,7 +255,7 @@ async fn analyze(
     result?
 }
 fn update(
-    app: &tauri::AppHandle,
+    app: &shell::AppHandle,
     jobs: &Arc<Mutex<HashMap<String, Job>>>,
     id: &str,
     f: impl FnOnce(&mut Job),
@@ -267,7 +273,7 @@ fn update(
 }
 /// Run one queued job with a fresh cookie snapshot. A panic fails that job only; the queue continues.
 fn run_job(
-    app: &tauri::AppHandle,
+    app: &shell::AppHandle,
     jobs: &Arc<Mutex<HashMap<String, Job>>>,
     id: &str,
     settings: Settings,
@@ -309,7 +315,7 @@ fn run_job(
 /// Returns true when it used saved metadata and the download failed in a way a fresh extraction
 /// might fix; the caller then runs it again without the saved metadata.
 fn download(
-    app: tauri::AppHandle,
+    app: shell::AppHandle,
     jobs: Arc<Mutex<HashMap<String, Job>>>,
     id: String,
     s: Settings,
@@ -638,23 +644,14 @@ fn download(
                 j.state = "processing".into();
                 j.message = "Waiting for your choice: overwrite or save as new.".into();
             });
-            let choice = rfd::MessageDialog::new()
-                .set_title("File already exists")
-                .set_description(format!(
-                    "“{}” already exists in this folder. Select Yes to replace it, No to keep both files, or Cancel to discard the new clip.",
-                    output_name.to_string_lossy()
-                ))
-                .set_level(rfd::MessageLevel::Warning)
-                .set_buttons(rfd::MessageButtons::YesNoCancel)
-                .show();
-            match choice {
-                rfd::MessageDialogResult::Yes => overwrite = true,
-                rfd::MessageDialogResult::No => {}
+            let choice = overwrite_choice(&app, &output_name.to_string_lossy())?;
+            match choice.as_str() {
+                "replace" => overwrite = true,
+                "keep" => {},
                 _ => {
                     update(&app, &jobs, &id, |j| {
                         j.state = "canceled".into();
-                        j.message = "Save canceled. The existing file was kept; the downloaded clip was discarded."
-                            .into();
+                        j.message = "Save canceled. The existing file was kept; the downloaded clip was discarded.".into();
                     });
                     return Ok(());
                 }
@@ -722,7 +719,7 @@ fn download(
 // Some HTTP delivery formats retain a positive PTS origin when stream-copied.
 // Normalize that origin locally without downloading or encoding any additional media.
 fn normalize_fast(
-    app: &tauri::AppHandle,
+    app: &shell::AppHandle,
     jobs: &Arc<Mutex<HashMap<String, Job>>>,
     id: &str,
     path: &str,
@@ -836,9 +833,9 @@ fn normalize_fast(
     Ok(())
 }
 
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 async fn enqueue(
-    app: tauri::AppHandle,
+    app: shell::AppHandle,
     s: State<'_, Backend>,
     request: Request,
 ) -> Result<String, String> {
@@ -887,7 +884,7 @@ async fn enqueue(
         .map_err(|_| "Download worker is unavailable")?;
     Ok(id)
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn jobs(s: State<Backend>) -> Vec<Job> {
     s.jobs
         .lock()
@@ -897,9 +894,9 @@ fn jobs(s: State<Backend>) -> Vec<Job> {
         .cloned()
         .collect()
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn control(
-    app: tauri::AppHandle,
+    app: shell::AppHandle,
     s: State<Backend>,
     id: String,
     action: String,
@@ -929,12 +926,12 @@ fn control(
     }
     Ok(())
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
 fn clear_completed(s: State<Backend>) -> Vec<String> {
     clear_finished(&mut s.jobs.lock().unwrap_or_else(|e| e.into_inner()))
 }
-#[tauri::command]
-async fn retry(app: tauri::AppHandle, s: State<'_, Backend>, id: String) -> Result<String, String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+async fn retry(app: shell::AppHandle, s: State<'_, Backend>, id: String) -> Result<String, String> {
     let request = {
         let mut map = s.jobs.lock().unwrap_or_else(|e| e.into_inner());
         let j = map.get_mut(&id).ok_or("Unknown download")?;
@@ -956,7 +953,8 @@ async fn retry(app: tauri::AppHandle, s: State<'_, Backend>, id: String) -> Resu
     }
     result
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
 fn reveal(s: State<Backend>, id: String) -> Result<(), String> {
     let map = s.jobs.lock().unwrap_or_else(|e| e.into_inner());
     let j = map.get(&id).ok_or("Unknown download")?;
@@ -987,9 +985,10 @@ fn reveal(s: State<Backend>, id: String) -> Result<(), String> {
 /// Open the official site as the top-level document for a playback comparison.
 /// No IPC capabilities are granted to this remote-content window.
 // Async on purpose: a synchronous command that creates a webview window can deadlock on Windows.
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
 async fn test_youglish_window(
-    app: tauri::AppHandle,
+    app: shell::AppHandle,
     phrase: String,
     language: String,
     accent: String,
@@ -1001,8 +1000,9 @@ async fn test_youglish_window(
 /// Use the same persistent, non-incognito webview as the playback test.
 /// Authentication happens on Google's pages; no credentials are read by the app.
 // Async on purpose: a synchronous command that creates a webview window can deadlock on Windows.
-#[tauri::command]
-async fn youtube_sign_in_window(app: tauri::AppHandle) -> Result<(), String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
+async fn youtube_sign_in_window(app: shell::AppHandle) -> Result<(), String> {
     show_session_window(
         app,
         url::Url::parse("https://accounts.google.com/").unwrap(),
@@ -1010,8 +1010,9 @@ async fn youtube_sign_in_window(app: tauri::AppHandle) -> Result<(), String> {
 }
 
 // Async on purpose: a synchronous command that creates a webview window can deadlock on Windows.
-#[tauri::command]
-async fn youtube_playback_test(app: tauri::AppHandle) -> Result<(), String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
+async fn youtube_playback_test(app: shell::AppHandle) -> Result<(), String> {
     show_session_window(
         app,
         url::Url::parse("https://www.youtube.com/watch?v=I2xDZlpInik&t=1034s").unwrap(),
@@ -1019,8 +1020,9 @@ async fn youtube_playback_test(app: tauri::AppHandle) -> Result<(), String> {
 }
 
 // Async on purpose: a synchronous command that creates a webview window can deadlock on Windows.
-#[tauri::command]
-async fn youtube_connect_window(app: tauri::AppHandle) -> Result<(), String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
+async fn youtube_connect_window(app: shell::AppHandle) -> Result<(), String> {
     show_session_window(
         app,
         url::Url::parse("https://www.youtube.com/signin").unwrap(),
@@ -1029,8 +1031,9 @@ async fn youtube_connect_window(app: tauri::AppHandle) -> Result<(), String> {
 
 /// First-party playback shares the already working account window's persistent store.
 /// No cookie extraction, tracking-policy changes, or remote IPC capabilities are needed.
-#[tauri::command]
-async fn youtube_playback_window(app: tauri::AppHandle, video_id: String, start: f64) -> Result<(), String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
+async fn youtube_playback_window(app: shell::AppHandle, video_id: String, start: f64) -> Result<(), String> {
     show_session_window(app, playback_window_url(&video_id, start)?)
 }
 
@@ -1044,7 +1047,8 @@ fn playback_window_url(video_id: &str, start: f64) -> Result<url::Url, String> {
     Ok(url)
 }
 
-fn show_session_window(app: tauri::AppHandle, url: url::Url) -> Result<(), String> {
+#[cfg(feature = "tauri-shell")]
+fn show_session_window(app: shell::AppHandle, url: url::Url) -> Result<(), String> {
     if let Some(window) = app.get_webview_window("youglish-test") {
         window
             .navigate(url)
@@ -1101,7 +1105,8 @@ mod youglish_window_tests {
             .ends_with("/all"));
     }
 }
-#[tauri::command]
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
 fn open_youtube(url: String) -> Result<(), String> {
     let url = normalize(&url)?;
     #[cfg(target_os = "macos")]
@@ -1120,15 +1125,17 @@ fn open_youtube(url: String) -> Result<(), String> {
         .map_err(|_| "Could not open your browser".to_string())?;
     Ok(())
 }
-#[tauri::command]
-fn copy_youtube_link(app: tauri::AppHandle, url: String) -> Result<(), String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
+fn copy_youtube_link(app: shell::AppHandle, url: String) -> Result<(), String> {
     use tauri_plugin_clipboard_manager::ClipboardExt;
     app.clipboard()
         .write_text(normalize(&url)?)
         .map_err(|_| "Could not copy the video link".to_string())
 }
-#[tauri::command]
-fn read_clipboard(app: tauri::AppHandle) -> Result<String, String> {
+#[cfg_attr(feature = "tauri-shell", tauri::command)]
+#[cfg(feature = "tauri-shell")]
+fn read_clipboard(app: shell::AppHandle) -> Result<String, String> {
     use tauri_plugin_clipboard_manager::ClipboardExt;
     let text = app.clipboard().read_text().map_err(|_| {
         "Could not read the clipboard. Copy a video link and try again.".to_string()
@@ -1138,6 +1145,7 @@ fn read_clipboard(app: tauri::AppHandle) -> Result<String, String> {
     }
     Ok(text.trim().to_string())
 }
+#[cfg(feature = "tauri-shell")]
 pub fn run() {
     // On Windows ARM64 (seen on Snapdragon), scrolling and input stall for about two seconds
     // while the YouTube preview initializes its GPU compositing / DirectX surface.
@@ -1420,4 +1428,19 @@ mod dns_error_tests {
         assert!(error.contains("DNS"));
         for secret in ["PRIVATE", "https://", "/Users/"] { assert!(!error.contains(secret)); }
     }
+}
+
+#[cfg(feature = "electron-worker")]
+pub use worker::run as run_worker;
+
+#[cfg(feature = "tauri-shell")]
+fn overwrite_choice(_app: &shell::AppHandle, name: &str) -> Result<String, String> {
+    let choice = rfd::MessageDialog::new().set_title("File already exists")
+        .set_description(format!("“{name}” already exists in this folder. Select Yes to replace it, No to keep both files, or Cancel to discard the new clip."))
+        .set_level(rfd::MessageLevel::Warning).set_buttons(rfd::MessageButtons::YesNoCancel).show();
+    Ok(match choice { rfd::MessageDialogResult::Yes => "replace", rfd::MessageDialogResult::No => "keep", _ => "cancel" }.into())
+}
+#[cfg(all(feature = "electron-worker", not(feature = "tauri-shell")))]
+fn overwrite_choice(app: &shell::AppHandle, name: &str) -> Result<String, String> {
+    app.confirm_overwrite(name)
 }

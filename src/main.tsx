@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
-import { invoke, isTauri } from "@tauri-apps/api/core";
-import { listen } from "@tauri-apps/api/event";
+import { invoke, isDesktop, listen } from "./desktop";
 import {
   safeFileName,
   fileNameNeedsFix,
@@ -247,7 +246,7 @@ function App() {
     }
   };
   useEffect(() => {
-    if (!isTauri()) {
+    if (!isDesktop()) {
       setOrigin(window.location.origin);
       setMatchStatus(
         t(
@@ -335,7 +334,7 @@ function App() {
         setPadding(2);
         setMetadataLoading(false);
         setMetadataStatus("");
-        if (isTauri()) {
+        if (isDesktop()) {
           const code = languageCodes[search?.language ?? language];
           const cacheKey = [
             value,
@@ -508,7 +507,7 @@ function App() {
       const text = (phrase ?? fileName).trim(),
         id = selectedId ?? candidateRef.current;
       if (!id || !text) return;
-      if (!isTauri()) {
+      if (!isDesktop()) {
         setMatchStatus(
           t("Open the desktop app to retrieve and match subtitles."),
         );

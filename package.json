@@ -9,7 +9,7 @@
     "test": "vitest run",
     "lint": "eslint src",
     "tauri": "tauri",
-    "desktop": "node scripts/desktop.mjs dev",
+    "desktop": "node scripts/electron.mjs dev",
     "package": "node scripts/package-macos.mjs",
     "prepare:sidecars": "node scripts/prepare-sidecars.mjs",
     "format": "prettier --write src scripts docs README.md",
@@ -20,7 +20,12 @@
     "package:installer": "bash tools/installer/make_installer.sh",
     "i18n:check": "node scripts/i18n.mjs check",
     "readme:check": "node scripts/readme-languages.mjs --check",
-    "test:packaging": "node --test scripts/release-names.test.mjs"
+    "test:packaging": "node --test scripts/release-names.test.mjs",
+    "desktop:tauri": "node scripts/desktop.mjs dev",
+    "build:worker": "node scripts/electron.mjs worker",
+    "build:electron": "node scripts/electron.mjs build",
+    "package:electron": "node scripts/electron.mjs package",
+    "test:electron": "node --test electron/*.test.mjs"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.8",
@@ -38,6 +43,12 @@
     "typescript": "^5.9",
     "typescript-eslint": "^8.0",
     "vite": "^8.3.4",
-    "vitest": "^5.0.5"
+    "vitest": "^5.0.5",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0"
+  },
+  "main": "electron/main.mjs",
+  "overrides": {
+    "tar": "8.1.3"
   }
 }

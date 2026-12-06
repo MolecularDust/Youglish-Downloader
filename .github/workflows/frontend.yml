@@ -55,3 +55,7 @@ jobs:
           if [ "$RUNNER_OS" = Windows ]; then : > .tools/bin/yt-dlp.exe; else : > .tools/bin/yt-dlp; fi
       - run: cargo test --manifest-path src-tauri/Cargo.toml
       - run: cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets
+      - run: npm run build:worker
+      - run: npm run test:electron
+      - run: cargo test --manifest-path src-tauri/Cargo.toml --no-default-features --features electron-worker
+      - run: cargo clippy --manifest-path src-tauri/Cargo.toml --no-default-features --features electron-worker --all-targets
