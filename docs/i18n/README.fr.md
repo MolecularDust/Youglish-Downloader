@@ -62,6 +62,10 @@ Une version bureau de TubeCutter pour trouver manuellement des exemples de parol
 - **Windows (x64 / ARM64):** [Télécharger la dernière version](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Le programme propose une installation classique et un mode portable ; aucun ZIP séparé n’est nécessaire.
 - **macOS (Apple silicon / Intel):** [Télécharger la version macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Choisissez l’installateur pour Apple silicon ou Intel et suivez les instructions illustrées de sécurité macOS.
 
+## Version de bureau Electron
+
+Les installateurs macOS 0.3.3 utilisent Electron et nécessitent macOS 13 ou une version ultérieure. La version Tauri est conservée dans la branche `codex/tauri-backup` ; utilisez `npm run desktop:tauri` pour son développement.
+
 ## Configurer l’accès à YouTube
 
 1. Ouvrez l’application et cliquez sur **Account & Settings**.

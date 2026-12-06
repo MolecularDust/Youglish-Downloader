@@ -62,6 +62,10 @@ Phiên bản máy tính của TubeCutter để tìm thủ công các ví dụ v�
 - **Windows (x64 / ARM64):** [Tải về bản phát hành mới nhất](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Trình cài đặt có chế độ cài đặt thường và di động; không cần ZIP riêng.
 - **macOS (Apple silicon / Intel):** [Tải về bản phát hành macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Chọn trình cài đặt cho Apple silicon hoặc Intel và làm theo hướng dẫn bảo mật macOS có hình minh họa.
 
+## Phiên bản Electron cho máy tính
+
+Các trình cài đặt macOS 0.3.3 sử dụng Electron và yêu cầu macOS 13 trở lên. Phiên bản Tauri được giữ trong nhánh `codex/tauri-backup`; dùng `npm run desktop:tauri` để phát triển phiên bản đó.
+
 ## Thiết lập truy cập YouTube
 
 1. Mở ứng dụng và nhấp **Account & Settings**.

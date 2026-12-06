@@ -62,6 +62,10 @@ Resmi YouGlish bileşeriyle konuşma örneklerini elle bulmak için TubeCutter�
 - **Windows (x64 / ARM64):** [En son sürümü indirin](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Kurulum normal yükleme ve taşınabilir mod sunar; ayrı ZIP gerekmez.
 - **macOS (Apple silicon / Intel):** [macOS sürümünü indirin](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Apple silicon veya Intel yükleyicisini seçin ve resimli macOS güvenlik talimatlarını izleyin.
 
+## Electron masaüstü sürümü
+
+macOS 0.3.3 yükleyicileri Electron kullanır ve macOS 13 veya üstünü gerektirir. Tauri sürümü `codex/tauri-backup` dalında korunmaktadır; geliştirme için `npm run desktop:tauri` komutunu kullanın.
+
 ## YouTube erişimini ayarlayın
 
 1. Uygulamayı açın ve **Account & Settings** düğmesine tıklayın.

@@ -62,6 +62,10 @@ Una versión de escritorio de TubeCutter para buscar manualmente ejemplos de hab
 - **Windows (x64 / ARM64):** [Descarga la última versión](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). El instalador ofrece instalación normal y modo portátil; no hace falta un ZIP aparte.
 - **macOS (Apple silicon / Intel):** [Descarga la versión para macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Elige el instalador para Apple silicon o Intel y sigue las instrucciones ilustradas de seguridad de macOS.
 
+## Versión de escritorio con Electron
+
+Los instaladores de macOS 0.3.3 usan Electron y requieren macOS 13 o posterior. La versión Tauri se conserva en la rama `codex/tauri-backup`; usa `npm run desktop:tauri` para desarrollarla.
+
 ## Configura el acceso a YouTube
 
 1. Abre la aplicación y haz clic en **Account & Settings**.

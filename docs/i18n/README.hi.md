@@ -62,6 +62,10 @@
 - **Windows (x64 / ARM64):** [नवीनतम रिलीज़ डाउनलोड करें](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). इंस्टॉलर में सामान्य इंस्टॉल और पोर्टेबल मोड दोनों हैं; अलग ZIP की जरूरत नहीं है।
 - **macOS (Apple silicon / Intel):** [macOS रिलीज़ डाउनलोड करें](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Apple silicon या Intel इंस्टॉलर चुनें और macOS सुरक्षा के सचित्र निर्देशों का पालन करें।
 
+## Electron डेस्कटॉप संस्करण
+
+macOS के 0.3.3 इंस्टॉलर Electron का उपयोग करते हैं और उनके लिए macOS 13 या नया संस्करण आवश्यक है। Tauri संस्करण `codex/tauri-backup` ब्रांच में सुरक्षित है; उसके विकास के लिए `npm run desktop:tauri` का उपयोग करें।
+
 ## YouTube पहुँच सेट करें
 
 1. ऐप खोलें और **Account & Settings** पर क्लिक करें।
