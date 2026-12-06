@@ -16,10 +16,22 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
-APP="${1:-src-tauri/target/release/bundle/macos/YouGlish Downloader.app}"
+case "$(uname -m)" in
+  arm64|aarch64) ELECTRON_DIR=mac-arm64 ;;
+  x86_64) ELECTRON_DIR=mac ;;
+  *) echo "Unsupported Mac architecture" >&2; exit 1 ;;
+esac
+APP="${1:-dist-electron/$ELECTRON_DIR/YouGlish Downloader Electron.app}"
 [ -d "$APP" ] || { echo "No app at $APP. Build it first (npm run package)." >&2; exit 1; }
 codesign --verify --deep --strict "$APP" || { echo "The app's signature is not valid." >&2; exit 1; }
 VERSION="$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')"
+EXECUTABLE="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP/Contents/Info.plist")"
+MIN_MACOS="$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$APP/Contents/Info.plist" 2>/dev/null || echo 11.0)"
+case "$(/usr/bin/lipo -archs "$APP/Contents/MacOS/$EXECUTABLE")" in
+  arm64) ARCH=arm64; HOST_ARCH=arm64; CPU_LABEL="Apple silicon" ;;
+  x86_64) ARCH=x64; HOST_ARCH=x86_64; CPU_LABEL="Intel" ;;
+  *) echo "Expected a native Apple silicon or Intel app payload" >&2; exit 1 ;;
+esac
 HERE=tools/installer
 OUT=src-tauri/target/release/bundle/installer
 VOLUME="Install YouGlish Downloader"
@@ -59,8 +71,8 @@ pkgbuild --root "$WORK/root" --component-plist "$WORK/components.plist" --instal
          --identifier local.mike.YouGlishDownloader --version "$VERSION" --ownership recommended \
          --scripts "$HERE/pkg/scripts" "$WORK/YouGlish-Downloader-component.pkg" >/dev/null
 mkdir "$WORK/resources"
-python3 "$HERE/pkg/make_pages.py" "$WORK/resources"
-sed "s/@VERSION@/$VERSION/" "$HERE/pkg/distribution.xml" > "$WORK/distribution.xml"
+python3 "$HERE/pkg/make_pages.py" "$WORK/resources" "$MIN_MACOS" "$CPU_LABEL"
+sed -e "s/@VERSION@/$VERSION/" -e "s/@HOST_ARCH@/$HOST_ARCH/" -e "s/@MIN_MACOS@/$MIN_MACOS/" "$HERE/pkg/distribution.xml" > "$WORK/distribution.xml"
 productbuild --distribution "$WORK/distribution.xml" --resources "$WORK/resources" \
              --package-path "$WORK" "$WORK/YouGlish-Downloader.pkg" >/dev/null
 
@@ -86,11 +98,6 @@ cp "$WORK/YouGlish-Downloader.pkg" "$WORK/stage/$PKG"
 "$WORK/render_icons" "$WORK/stage/$SHORTCUT" "$ICON_SIZE" "$TILE"
 "$WORK/render_icons" "$WORK/stage/$PKG" --from "$BOX"
 
-case "$(uname -m)" in
-  arm64|aarch64) ARCH=arm64 ;;
-  x86_64) ARCH=x64 ;;
-  *) echo "Unsupported Mac architecture" >&2; exit 1 ;;
-esac
 mkdir -p "$OUT"
 DMG="$OUT/$(node scripts/release-names.mjs darwin "$ARCH" "$VERSION")"
 rm -f "$DMG"

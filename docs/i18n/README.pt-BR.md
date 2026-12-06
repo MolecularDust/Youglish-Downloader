@@ -62,6 +62,10 @@ Uma versão para desktop do TubeCutter para encontrar manualmente exemplos de fa
 - **Windows (x64 / ARM64):** [Baixe a versão mais recente](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). O instalador oferece instalação normal e modo portátil; não é necessário um ZIP separado.
 - **macOS (Apple silicon / Intel):** [Baixe a versão para macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Escolha o instalador para Apple silicon ou Intel e siga as instruções ilustradas de segurança do macOS.
 
+## Versão para desktop com Electron
+
+Os instaladores do macOS 0.3.3 usam Electron e exigem macOS 13 ou mais recente. A versão Tauri está preservada na branch `codex/tauri-backup`; use `npm run desktop:tauri` para desenvolvê-la.
+
 ## Configure o acesso ao YouTube
 
 1. Abra o aplicativo e clique em **Account & Settings**.

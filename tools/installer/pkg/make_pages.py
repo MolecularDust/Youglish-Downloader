@@ -42,6 +42,9 @@ def main():
     for path in sorted(glob.glob(os.path.join(HERE, "text", "*.json"))):
         code = os.path.basename(path)[:-5]
         t = {**en, **json.load(open(path))}
+        minimum = sys.argv[2] if len(sys.argv) > 2 else "11.0"
+        cpu = sys.argv[3] if len(sys.argv) > 3 else "Apple silicon"
+        t["w_muted"] = t["w_muted"].replace("@MIN_MACOS@", minimum).replace("@CPU_LABEL@", cpu)
         folder = os.path.join(out, code + ".lproj")
         os.makedirs(folder, exist_ok=True)
         for name, blocks in PAGES.items():

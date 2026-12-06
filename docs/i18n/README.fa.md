@@ -62,6 +62,10 @@
 - **Windows (x64 / ARM64):** [دانلود آخرین نسخه](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). نصب‌کننده نصب معمولی و حالت قابل‌حمل را ارائه می‌دهد؛ نیازی به ZIP جداگانه نیست.
 - **macOS (Apple silicon / Intel):** [دانلود نسخهٔ macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). نصب‌کننده Apple silicon یا Intel را انتخاب کنید و راهنمای تصویری امنیت macOS را دنبال کنید.
 
+## نسخهٔ دسکتاپ Electron
+
+نصب‌کننده‌های macOS نسخهٔ 0.3.3 از Electron استفاده می‌کنند و به macOS 13 یا جدیدتر نیاز دارند. نسخهٔ Tauri در شاخهٔ `codex/tauri-backup` نگه‌داری می‌شود؛ برای توسعهٔ آن از `npm run desktop:tauri` استفاده کنید.
+
 ## راه‌اندازی دسترسی به یوتیوب
 
 1. برنامه را باز کنید و روی **Account & Settings** کلیک کنید.

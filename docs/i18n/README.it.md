@@ -62,6 +62,10 @@ Un fork desktop di TubeCutter per trovare manualmente esempi di parlato con il w
 - **Windows (x64 / ARM64):** [Scarica l’ultima versione](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Il programma offre installazione normale e modalità portatile; non serve uno ZIP separato.
 - **macOS (Apple silicon / Intel):** [Scarica la versione per macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Scegli il programma per Apple silicon o Intel e segui le istruzioni illustrate di sicurezza macOS.
 
+## Versione desktop Electron
+
+Gli installer macOS 0.3.3 usano Electron e richiedono macOS 13 o successivo. La versione Tauri è conservata nel ramo `codex/tauri-backup`; per svilupparla, usare `npm run desktop:tauri`.
+
 ## Configura l’accesso a YouTube
 
 1. Apri l’app e fai clic su **Account & Settings**.

@@ -62,6 +62,10 @@
 - **Windows (x64 / ARM64):** [최신 릴리스 다운로드](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). 설치 프로그램에서 일반 설치와 휴대용 모드를 선택할 수 있어 별도 ZIP이 필요 없습니다.
 - **macOS (Apple silicon / Intel):** [macOS 릴리스 다운로드](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Apple silicon 또는 Intel용 설치 프로그램을 선택하고 그림으로 된 macOS 보안 안내를 따르세요.
 
+## Electron 데스크톱 버전
+
+macOS 0.3.3 설치 프로그램은 Electron을 사용하며 macOS 13 이상이 필요합니다. Tauri 버전은 `codex/tauri-backup` 브랜치에 보존되어 있으며, 개발 시 `npm run desktop:tauri`를 사용합니다.
+
 ## YouTube 접근 설정
 
 1. 앱을 열고 **Account & Settings**를 클릭하세요.

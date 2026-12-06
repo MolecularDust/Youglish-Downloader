@@ -48,6 +48,8 @@ test("CI ships the custom setup with portable choice and the guided Mac installe
     "utf8",
   );
   assert(mac.includes("tools/installer/make_installer.sh"));
+  assert(mac.includes('"scripts/electron.mjs"'));
+  assert(!mac.includes('"scripts/desktop.mjs"'));
 });
 
 test("Mac installer pins the classic yellow package icon across build hosts", () => {
@@ -64,4 +66,26 @@ test("Mac installer pins the classic yellow package icon across build hosts", ()
   );
   assert(installer.includes('BOX="$HERE/assets/classic-package.png"'));
   assert(!installer.includes("/System/Library/CoreServices/Installer.app"));
+});
+
+test("Mac installer derives architecture and minimum OS from its payload and never kills the app", () => {
+  const installer = readFileSync(
+    new URL("../tools/installer/make_installer.sh", import.meta.url),
+    "utf8",
+  );
+  const distribution = readFileSync(
+    new URL("../tools/installer/pkg/distribution.xml", import.meta.url),
+    "utf8",
+  );
+  const preinstall = readFileSync(
+    new URL("../tools/installer/pkg/scripts/preinstall", import.meta.url),
+    "utf8",
+  );
+  assert(installer.includes("LSMinimumSystemVersion"));
+  assert(installer.includes("lipo -archs"));
+  assert(distribution.includes('hostArchitectures="@HOST_ARCH@"'));
+  assert(distribution.includes('min="@MIN_MACOS@"'));
+  assert(!preinstall.includes("pkill"));
+  assert(!preinstall.includes("kill -"));
+  assert(preinstall.includes("exit 1"));
 });
