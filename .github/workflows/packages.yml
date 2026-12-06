@@ -64,6 +64,10 @@ jobs:
           if (!(Test-Path "$destination/YouGlish Downloader.exe")) { throw 'Portable application is missing' }
       - name: Build and verify guided Electron macOS installer
         if: runner.os == 'macOS'
+        # electron-builder otherwise skips even our fixed ad-hoc identity on PRs.
+        # No certificate/key is configured; this does not enable artifact publication.
+        env:
+          CSC_FOR_PULL_REQUEST: 'true'
         run: |
           node scripts/install-tools.mjs
           npm run package
