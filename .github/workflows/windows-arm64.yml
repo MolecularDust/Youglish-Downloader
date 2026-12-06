@@ -1,0 +1,94 @@
+name: Windows ARM64 installer
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/windows-arm64.yml"
+      - "electron/**"
+      - "electron-builder.cjs"
+      - "scripts/**"
+      - "src/**"
+      - "src-tauri/**"
+      - "docs/tool-downloads-windows-arm64.json"
+      - "docs/tool-manifest-windows-arm64.json"
+      - "package*.json"
+      - "rust-toolchain.toml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-arm64-installer-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: windows-11-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          architecture: arm64
+          cache: npm
+
+      - name: Select native ARM64 toolchains
+        run: |
+          if ((node -p process.arch) -ne 'arm64') { throw 'Expected native ARM64 Node.js' }
+          rustup set default-host aarch64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $rust = rustc -vV
+          if ($LASTEXITCODE -ne 0 -or $rust -notcontains 'host: aarch64-pc-windows-msvc') {
+            throw 'Expected the pinned native ARM64 Rust toolchain'
+          }
+          $rust
+
+      - run: npm ci
+      - run: node scripts/install-tools.mjs
+      - run: npm run prepare:sidecars
+      - run: npm run package:electron
+
+      - name: Verify the installed ARM64 payload
+        run: |
+          $setups = @(Get-ChildItem dist-electron -File -Filter 'YouGlish-Downloader-Setup_*_Windows_arm64.exe')
+          if ($setups.Count -ne 1) { throw 'Expected one Windows ARM64 installer' }
+          $destination = Join-Path $env:RUNNER_TEMP 'YouGlish ARM64 portable smoke'
+          $process = Start-Process -FilePath $setups[0].FullName -ArgumentList "/S /PORTABLE=1 /D=$destination" -Wait -PassThru
+          if ($process.ExitCode -ne 0 -or !(Test-Path "$destination/portable.marker")) {
+            throw "Portable installation failed with exit code $($process.ExitCode)"
+          }
+
+          $app = 'YouGlish Downloader Electron.exe'
+          $worker = 'resources/worker/youglish-worker.exe'
+          $media = @('yt-dlp', 'deno', 'ffmpeg', 'ffprobe')
+          foreach ($binary in @($app, $worker) + @($media | ForEach-Object { "resources/media/bin/$_.exe" })) {
+            $file = Join-Path $destination $binary
+            $reader = [IO.BinaryReader]::new([IO.File]::OpenRead($file))
+            try {
+              if ($reader.ReadUInt16() -ne 0x5A4D) { throw "$binary is missing a DOS header" }
+              $reader.BaseStream.Position = 0x3C
+              $reader.BaseStream.Position = $reader.ReadUInt32()
+              if ($reader.ReadUInt32() -ne 0x4550 -or $reader.ReadUInt16() -ne 0xAA64) {
+                throw "$binary is not a native Windows ARM64 executable"
+              }
+            } finally {
+              $reader.Dispose()
+            }
+          }
+          foreach ($tool in $media) {
+            $versionFlag = if ($tool.StartsWith('ff')) { '-version' } else { '--version' }
+            & (Join-Path $destination "resources/media/bin/$tool.exe") $versionFlag
+            if ($LASTEXITCODE -ne 0) { throw "$tool failed to start" }
+          }
+
+          node scripts/smoke-electron.mjs (Join-Path $destination $app)
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-arm64-setup
+          if-no-files-found: error
+          compression-level: 0
+          path: dist-electron/YouGlish-Downloader-Setup_*_Windows_arm64.exe
