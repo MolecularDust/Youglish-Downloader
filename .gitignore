@@ -42,3 +42,6 @@ dist-installer/
 # Python installer/transport test caches
 __pycache__/
 *.pyc
+
+# Electron bundles and disposable smoke profiles
+dist-electron/

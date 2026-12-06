@@ -64,6 +64,12 @@ A desktop fork of TubeCutter for manually finding speech examples with the offic
 
 For Linux, [download an Ubuntu 24.04 x64 or ARM64 archive](https://github.com/MolecularDust/Youglish-Downloader/releases/latest).
 
+## Electron migration preview
+
+`npm run desktop` now starts the Electron build with the existing React interface and a separate Rust media worker. It uses its own profile, preferences and YouTube session; existing Tauri app data is preserved. See [Electron setup, validation and remaining release work](docs/ELECTRON.md).
+
+The published releases and existing installer commands still build Tauri while the Electron preview is validated. Use `npm run desktop:tauri` to continue developing that version.
+
 ## Set up YouTube access
 
 1. Open the app and click **Account & Settings**.
@@ -78,7 +84,7 @@ You can also keep **Anonymous**, but YouTube’s anti-bot checks are stricter fo
 
 ## Use
 
-Open `src-tauri/target/debug/bundle/macos/YouGlish Downloader.app` after building, or run `npm run desktop` for development.
+Open `src-tauri/target/debug/bundle/macos/YouGlish Downloader.app` after building, or run `npm run desktop:tauri` for Tauri development. For Electron, follow [the migration setup](docs/ELECTRON.md).
 
 1. Enter a search phrase, language, and optional accent, then Search. English with all accents is the default.
 2. Browse and listen in YouGlish. Its selected sample caption fills File Name and stays there while playback continues.
