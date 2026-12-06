@@ -62,6 +62,10 @@ TubeCutter 的桌面分支，用于借助 YouGlish 官方小组件手动查找�
 - **Windows (x64 / ARM64):** [下载最新版本](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). 安装程序提供普通安装和便携模式，无需单独的ZIP。
 - **macOS (Apple silicon / Intel):** [下载 macOS 版本](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). 选择Apple silicon或Intel安装程序，并按照图示完成macOS安全设置步骤。
 
+## Electron 桌面版本
+
+macOS 0.3.3 安装程序使用 Electron，需要 macOS 13 或更高版本。Tauri 版本保留在 `codex/tauri-backup` 分支中，可使用 `npm run desktop:tauri` 启动开发版本。
+
 ## 设置 YouTube 访问
 
 1. 打开应用并点击 **Account & Settings**。

@@ -62,6 +62,10 @@ Fork desktop dari TubeCutter untuk mencari contoh ucapan secara manual dengan wi
 - **Windows (x64 / ARM64):** [Unduh rilis terbaru](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Pemasang menawarkan instalasi biasa dan mode portabel; tidak perlu ZIP terpisah.
 - **macOS (Apple silicon / Intel):** [Unduh rilis macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Pilih pemasang untuk Apple silicon atau Intel dan ikuti petunjuk keamanan macOS bergambar.
 
+## Versi desktop Electron
+
+Installer macOS 0.3.3 menggunakan Electron dan memerlukan macOS 13 atau lebih baru. Versi Tauri tetap tersedia di cabang `codex/tauri-backup`; gunakan `npm run desktop:tauri` untuk pengembangannya.
+
 ## Siapkan akses YouTube
 
 1. Buka aplikasi dan klik **Account & Settings**.

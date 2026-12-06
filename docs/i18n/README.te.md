@@ -62,6 +62,10 @@
 - **Windows (x64 / ARM64):** [తాజా విడుదలను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). ఇన్‌స్టాలర్‌లో సాధారణ ఇన్‌స్టాలేషన్, పోర్టబుల్ మోడ్ రెండూ ఉన్నాయి; ప్రత్యేక ZIP అవసరం లేదు.
 - **macOS (Apple silicon / Intel):** [macOS విడుదలను డౌన్‌లోడ్ చేయండి](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Apple silicon లేదా Intel ఇన్‌స్టాలర్‌ను ఎంచుకుని చిత్రాలతో ఉన్న macOS భద్రతా సూచనలను అనుసరించండి.
 
+## Electron డెస్క్‌టాప్ వెర్షన్
+
+macOS 0.3.3 ఇన్‌స్టాలర్లు Electronను ఉపయోగిస్తాయి; వాటికి macOS 13 లేదా కొత్త వెర్షన్ అవసరం. Tauri వెర్షన్ `codex/tauri-backup` బ్రాంచ్‌లో భద్రపరచబడింది; దాని అభివృద్ధి కోసం `npm run desktop:tauri` ఉపయోగించండి.
+
 ## YouTube యాక్సెస్‌ను సెటప్ చేయండి
 
 1. యాప్‌ను తెరిచి **Account & Settings**పై క్లిక్ చేయండి.

@@ -62,6 +62,10 @@
 - **Windows (x64 / ARM64):** [نزّل أحدث إصدار](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). يوفر المثبّت التثبيت العادي والوضع المحمول؛ لا حاجة إلى ملف ZIP منفصل.
 - **macOS (Apple silicon / Intel):** [نزّل إصدار macOS](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). اختر مثبّت Apple silicon أو Intel واتبع تعليمات أمان macOS المصوّرة.
 
+## نسخة Electron لسطح المكتب
+
+تستخدم أدوات تثبيت macOS للإصدار 0.3.3 محرك Electron وتتطلب macOS 13 أو أحدث. تبقى نسخة Tauri متاحة في الفرع `codex/tauri-backup`، ويمكن تشغيلها للتطوير باستخدام `npm run desktop:tauri`.
+
 ## إعداد الوصول إلى YouTube
 
 1. افتح التطبيق وانقر **Account & Settings**.

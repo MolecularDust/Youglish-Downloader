@@ -62,6 +62,10 @@ Isang desktop fork ng TubeCutter para sa manu-manong paghahanap ng mga halimbawa
 - **Windows (x64 / ARM64):** [I-download ang pinakabagong release](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). May normal na pag-install at portable mode ang installer; hindi kailangan ng hiwalay na ZIP.
 - **macOS (Apple silicon / Intel):** [I-download ang macOS release](https://github.com/MolecularDust/Youglish-Downloader/releases/latest). Piliin ang installer para sa Apple silicon o Intel at sundin ang gabay sa seguridad ng macOS na may mga larawan.
 
+## Bersiyong Electron para sa desktop
+
+Gumagamit ng Electron ang mga macOS installer ng 0.3.3 at nangangailangan ng macOS 13 o mas bago. Naka-save ang bersiyong Tauri sa branch na `codex/tauri-backup`; gamitin ang `npm run desktop:tauri` para sa development.
+
 ## I-set up ang access sa YouTube
 
 1. Buksan ang app at i-click ang **Account & Settings**.

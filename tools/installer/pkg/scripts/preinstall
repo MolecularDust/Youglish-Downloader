@@ -1,5 +1,7 @@
 #!/bin/sh
-# An older YouGlish Downloader that is running is closed first, so the new one replaces it cleanly. Only the copy in
-# Applications is closed: a test build of the app runs from somewhere else and is left alone.
-/usr/bin/pkill -f "/Applications/YouGlish Downloader.app/Contents/MacOS/" >/dev/null 2>&1
+# Refuse to overwrite a running app; never interrupt downloads or kill another instance.
+if /usr/bin/pgrep -f '/YouGlish Downloader( Electron)?\.app/Contents/MacOS/' >/dev/null 2>&1; then
+    echo "YouGlish Downloader is running. Quit it before installing so downloads are not interrupted." >&2
+    exit 1
+fi
 exit 0
