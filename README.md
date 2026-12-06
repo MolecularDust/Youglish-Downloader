@@ -68,7 +68,7 @@ For Linux, [download an Ubuntu 24.04 x64 or ARM64 archive](https://github.com/Mo
 
 `npm run desktop` now starts the Electron build with the existing React interface and a separate Rust media worker. It uses its own profile, preferences and YouTube session; existing Tauri app data is preserved. See [Electron setup, validation and remaining release work](docs/ELECTRON.md).
 
-The macOS 0.3.3 installers use Electron on Apple silicon and Intel (macOS 13 or later). Windows and Linux downloads remain the existing 0.3.2 Tauri packages until those installers migrate. The complete Tauri version is preserved on `codex/tauri-backup`; `npm run desktop:tauri` retains its development path.
+The macOS 0.3.3 installers use Electron on Apple silicon and Intel (macOS 13 or later). Windows and Linux packaging remain on the Tauri path and are maintained separately. The complete Tauri version is preserved on `codex/tauri-backup`; `npm run desktop:tauri` retains its development path.
 
 ## Set up YouTube access
 

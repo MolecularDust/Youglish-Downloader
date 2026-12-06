@@ -31,7 +31,7 @@ The unpacked macOS preview is `dist-electron/mac-arm64/YouGlish Downloader Elect
 
 Outputs are under `src-tauri/target/release/bundle/installer/`, retaining the existing release naming convention. `npm run package:tauri` retains the old macOS build path. The earlier Tauri release and `codex/tauri-backup` branch remain available for older macOS systems.
 
-Release 0.3.3 updates macOS only. Windows/Linux download files retain their original 0.3.2 names and bytes; the combined release explicitly labels their engine/version. Their existing package scripts remain Tauri pending the Windows/Linux migration.
+Release 0.3.3 updates macOS only. Its release notes link to the current Windows download in 0.3.2 without copying, replacing, or restoring other platform assets. Windows/Linux package scripts remain Tauri pending their separate migration.
 
 ## Profiles and authentication
 
