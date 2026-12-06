@@ -7,6 +7,7 @@ module.exports = {
     "electron/**/*.mjs",
     "electron/preload.cjs",
     "!electron/*.test.mjs",
+    "!electron/fixtures/**/*",
     "package.json",
   ],
   extraResources: [

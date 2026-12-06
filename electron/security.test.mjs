@@ -33,6 +33,7 @@ test("only the local top-level app frame can invoke commands", () => {
 test("account navigation rejects arbitrary hosts, schemes and credentials", () => {
   for (const url of [
     "https://accounts.google.com/",
+    "https://accounts.youtube.com/accounts/SetSID?fixture=example",
     "https://www.youtube.com/signin",
     "https://youglish.com/pronounce/hi/english",
   ])
@@ -42,6 +43,8 @@ test("account navigation rejects arbitrary hosts, schemes and credentials", () =
     "javascript:alert(1)",
     "http://www.youtube.com/",
     "https://www.youtube.com.evil.test/",
+    "https://accounts.youtube.com.evil.test/accounts/SetSID",
+    "https://evil.youtube.com/",
     "https://evil@www.youtube.com/",
     "https://www.youtube.com:8443/",
   ])

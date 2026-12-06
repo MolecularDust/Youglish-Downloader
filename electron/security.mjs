@@ -39,6 +39,7 @@ export function accountURL(input) {
       !u.port &&
       [
         "accounts.google.com",
+        "accounts.youtube.com",
         "www.google.com",
         "myaccount.google.com",
         "consent.google.com",

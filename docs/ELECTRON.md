@@ -62,6 +62,16 @@ Set `YOUGLISH_ELECTRON_NETWORK_SMOKE=1` for a public, signed-out YouGlish search
 
 Shared CI runs worker tests on Windows and macOS with the existing native test matrix. Full Electron package/runtime checks remain manual until platform acceptance is complete.
 
+## Account-window connection fix
+
+The account navigation allowlist includes the exact `accounts.youtube.com` host used by Google's YouTube session handoff. Blocking that redirect previously left the account window blank before a page committed. The filter applies to top-level account navigation; subframe redirects retain Chromium's normal policy. Remote windows still have no preload or Node privileges.
+
+Blocked top-level destinations, page-load failures and renderer failures show a static explanation instead of silently leaving a white window. The explanation contains no redirect paths, query strings, provider errors or cookie data. Retrying from Account & Settings reuses the same persistent session.
+
+Run the Chromium regression fixture with `node node_modules/electron/cli.js electron/fixtures/account-navigation.mjs`. It intercepts all HTTPS requests inside a disposable session and uses synthetic Google → YouTube redirects. It checks the handoff, session reuse, renderer isolation and visible blocked/network failures without credentials or live provider traffic. The fixture is excluded from packaged apps. This establishes navigation behavior; a user must still confirm the actual signed-in provider flow.
+
+To build a correction without replacing an earlier bundle, use `npm run package:electron -- --dir --config.directories.output=dist-electron/connection-fix`. Quit the earlier version before opening the corrected one; both use the same persistent Electron profile.
+
 ## Release gates
 
 macOS Apple silicon has been tested locally. Windows, Intel macOS, interactive Google sign-in, session persistence across user sign-in, real subtitle/download requests with an account, and the custom installer migration still require acceptance testing. Chromium playback success does not establish that Google permits a particular embedded sign-in flow. The preview does not spoof browser identity or bypass account restrictions.

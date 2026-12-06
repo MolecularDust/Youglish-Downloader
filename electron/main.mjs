@@ -13,12 +13,8 @@ import { join, dirname, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { existsSync, mkdirSync } from "node:fs";
 import { WorkerClient } from "./worker-client.mjs";
-import {
-  commands,
-  trustedSender,
-  accountURL,
-  sessionSnapshot,
-} from "./security.mjs";
+import { AccountWindow } from "./account-window.mjs";
+import { commands, trustedSender, sessionSnapshot } from "./security.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Separate app identity/profile during migration: never open or import the Tauri WebView profile.
@@ -48,7 +44,6 @@ async function start() {
       app.exit(1);
     }, 70_000).unref();
   let main,
-    account,
     worker,
     closing = false,
     quitReady = false;
@@ -138,35 +133,11 @@ async function start() {
   worker.on("job", (job) => {
     if (main && !main.isDestroyed()) main.webContents.send("desktop:job", job);
   });
-  function sessionWindow(url) {
-    if (!accountURL(url)) throw new Error("Unsupported account page");
-    if (!account || account.isDestroyed()) {
-      account = new BrowserWindow({
-        title: "YouGlish Downloader — YouTube",
-        width: 1080,
-        height: 900,
-        webPreferences: {
-          session: browserSession,
-          nodeIntegration: false,
-          contextIsolation: true,
-          sandbox: true,
-        },
-      });
-      account.webContents.on("will-navigate", (event, url) => {
-        if (!accountURL(url)) event.preventDefault();
-      });
-      account.webContents.on("will-redirect", (event, url) => {
-        if (!accountURL(url)) event.preventDefault();
-      });
-      account.webContents.setWindowOpenHandler(({ url }) => {
-        if (accountURL(url)) void account.loadURL(url);
-        return { action: "deny" };
-      });
-    }
-    void account.loadURL(url);
-    account.show();
-    account.focus();
-  }
+  const account = new AccountWindow({
+    createWindow: (options) => new BrowserWindow(options),
+    session: browserSession,
+  });
+  const sessionWindow = (url) => account.open(url);
   ipcMain.handle("desktop:invoke", async (event, command, args = {}) => {
     if (
       !main ||
