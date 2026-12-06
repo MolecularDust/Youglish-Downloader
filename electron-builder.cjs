@@ -44,6 +44,9 @@ module.exports = {
     entitlementsInherit: "electron/entitlements.mac.plist",
     signIgnore: ["Contents/Resources/(media|worker)/"],
   },
+  ...(process.env.YOUGLISH_WINDOWS_SETUP === "1"
+    ? { afterAllArtifactBuild: "scripts/electron-windows-setup.cjs" }
+    : {}),
   win: { target: ["nsis"], icon: "src-tauri/icons/icon.ico" },
   nsis: { oneClick: false, allowToChangeInstallationDirectory: true },
   linux: {
