@@ -21,7 +21,7 @@ npm run build:electron     # release media worker, staged pinned tools, frontend
 npm run package:electron -- --dir
 ```
 
-The unpacked macOS preview is `dist-electron/mac-arm64/YouGlish Downloader Electron.app` on Apple silicon (`mac` on Intel). Windows builds use electron-builder's NSIS target by default; `--dir` produces `dist-electron/win-unpacked` for local checks. The Windows CRT staging shares the existing Windows payload implementation and requires Visual Studio redistributables. These are native builds: passing an architecture flag does not cross-compile the worker or media tools. Linux Electron media packaging is not implemented.
+The unpacked macOS preview is `dist-electron/mac-arm64/YouGlish Downloader Electron.app` on Apple silicon (`mac` on Intel). Windows builds wrap the native unpacked payload in the guided NSIS installer; `--dir` produces `dist-electron/win-unpacked` for local checks. The Windows CRT staging shares the existing Windows payload implementation and requires Visual Studio redistributables. These are native builds: passing an architecture flag does not cross-compile the worker or media tools. Linux Electron media packaging is not implemented.
 
 `YOUGLISH_TOOL_CACHE` can point at an existing checkout's `.tools` folder on the same OS/architecture. Staging then reads its prepared `src-tauri/binaries`, `src-tauri/yt-dlp-macos` and tool manifest, verifies executable hashes, and copies them into this checkout's ignored `.tools/electron/media`. It never uses that checkout's application/profile or changes its files. Normal builds use the current checkout's prepared tools.
 
@@ -35,7 +35,7 @@ Release 0.3.3 updates macOS only. Its release notes link to the current Windows 
 
 ## Profiles and authentication
 
-The preview has the independent identifier `com.mike.phoneticcutter.electron`. It stores Chromium data and backend settings under that identifier in Electron's app-data directory. Tauri preferences and WebView cookies are not imported. On Windows, adding `portable.marker` beside the Electron executable selects `Data/Electron` beside it. The Electron NSIS preview does not yet include the existing custom installer's portable-mode choice.
+The preview has the independent identifier `com.mike.phoneticcutter.electron`. It stores Chromium data and backend settings under that identifier in Electron's app-data directory. Tauri preferences and WebView cookies are not imported. On Windows, adding `portable.marker` beside the Electron executable selects `Data/Electron` beside it. Windows setup offers **Install normally** and **Portable**. Portable setup asks for a destination and writes no Start menu shortcut or uninstall entry. Silent portable installs use `/S /PORTABLE=1 /D=<folder>` with `/D` last.
 
 The local interface and first-party account window share `persist:youglish`. Account windows have no preload or Node access. IPC accepts only the local interface's exact top-level frame and an explicit command allowlist. The local interface uses a secure custom protocol with a CSP. Remote content keeps Chromium's security settings and denied device permissions.
 

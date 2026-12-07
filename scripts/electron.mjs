@@ -124,11 +124,16 @@ stageMedia();
 node("node_modules/typescript/bin/tsc", "-b");
 node("node_modules/vite/bin/vite.js", "build");
 if (action === "package") {
+  const args = process.argv.slice(3);
+  if (process.platform === "win32" && !args.includes("--dir")) {
+    env.YOUGLISH_WINDOWS_SETUP = "1";
+    args.push("--dir");
+  }
   node(
     "node_modules/electron-builder/cli.js",
     "--config",
     "electron-builder.cjs",
-    ...process.argv.slice(3),
+    ...args,
   );
 } else if (action === "dev") {
   const child = spawn(process.execPath, ["node_modules/electron/cli.js", "."], {

@@ -20,14 +20,22 @@ Unicode true
 !endif
 
 !define APPNAME "YouGlish Downloader"
-!define EXE "YouGlish Downloader.exe"
-!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APPNAME}"
+!ifndef EXE
+  !define EXE "YouGlish Downloader.exe"
+!endif
+!ifndef INSTALL_FOLDER
+  !define INSTALL_FOLDER "${APPNAME}"
+!endif
+!ifndef UNINSTALL_ID
+  !define UNINSTALL_ID "${APPNAME}"
+!endif
+!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\${UNINSTALL_ID}"
 
 Name "${APPNAME} ${VERSION}"
 OutFile "${OUTFILE}"
 Icon "${ICON}"
 UninstallIcon "${ICON}"
-InstallDir "$LOCALAPPDATA\Programs\${APPNAME}"
+InstallDir "$LOCALAPPDATA\Programs\${INSTALL_FOLDER}"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 
@@ -130,10 +138,10 @@ Function .onInit
   ${GetParameters} $0
   ClearErrors
   ${GetOptions} $0 "/PORTABLE=" $1
-  ${IfNot} ${Errors}
+  ${If} $1 == "1"
     StrCpy $Mode "portable"
     ; Keep a /D= folder if one was given; otherwise use the portable default.
-    ${If} $INSTDIR == "$LOCALAPPDATA\Programs\${APPNAME}"
+    ${If} $INSTDIR == "$LOCALAPPDATA\Programs\${INSTALL_FOLDER}"
       StrCpy $INSTDIR "$DOCUMENTS\${APPNAME} Portable"
     ${EndIf}
   ${EndIf}
@@ -171,7 +179,7 @@ Function ModePageLeave
     StrCpy $INSTDIR "$DOCUMENTS\${APPNAME} Portable"
   ${Else}
     StrCpy $Mode "install"
-    StrCpy $INSTDIR "$LOCALAPPDATA\Programs\${APPNAME}"
+    StrCpy $INSTDIR "$LOCALAPPDATA\Programs\${INSTALL_FOLDER}"
   ${EndIf}
 FunctionEnd
 
@@ -199,6 +207,16 @@ FunctionEnd
 
 Section "Install"
   Call WaitForAppClosed
+  ${If} $Mode == "portable"
+    ${If} ${FileExists} "$INSTDIR\uninstall.exe"
+    ${OrIf} ${FileExists} "$INSTDIR\Uninstall ${INSTALL_FOLDER}.exe"
+      SetErrorLevel 1
+      Abort "Choose a separate folder for the portable copy."
+    ${EndIf}
+  ${ElseIf} ${FileExists} "$INSTDIR\portable.marker"
+    SetErrorLevel 1
+    Abort "Choose a separate folder for the regular installation."
+  ${EndIf}
   SetOutPath "$INSTDIR"
   SetOverwrite on
   File /r "${PAYLOAD}\*.*"
@@ -214,11 +232,19 @@ Section "Install"
     WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
     WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoRepair" 1
   ${Else}
-    ; Portable copies keep settings, WebView2 data and caches beside the program.
+    ; Portable copies keep app data beside the program.
+    ClearErrors
     FileOpen $0 "$INSTDIR\portable.marker" w
+    IfErrors markerFailed
     FileWrite $0 "YouGlish portable data mode v1$\r$\n"
     FileClose $0
+    IfErrors markerFailed
   ${EndIf}
+  Goto installDone
+markerFailed:
+  SetErrorLevel 1
+  Abort "The portable marker could not be written. Choose a writable setup folder."
+installDone:
 SectionEnd
 
 Section "Uninstall"
