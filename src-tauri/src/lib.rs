@@ -160,13 +160,17 @@ fn save_settings(
     s: State<Backend>,
     settings: Settings,
 ) -> Result<(), String> {
-    if !settings.destination.is_empty() && !PathBuf::from(&settings.destination).is_dir() {
+    let mut current = s.settings.lock().unwrap_or_else(|e| e.into_inner());
+    if settings.destination != current.destination
+        && !settings.destination.is_empty()
+        && !PathBuf::from(&settings.destination).is_dir()
+    {
         return Err("Choose an existing destination folder".into());
     }
     let path = settings_path(&app)?;
     std::fs::write(path, serde_json::to_vec_pretty(&settings).unwrap())
         .map_err(|e| e.to_string())?;
-    *s.settings.lock().unwrap_or_else(|e| e.into_inner()) = settings;
+    *current = settings;
     Ok(())
 }
 #[cfg_attr(feature = "tauri-shell", tauri::command)]
