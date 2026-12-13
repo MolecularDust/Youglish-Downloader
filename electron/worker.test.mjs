@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, existsSync, readdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, existsSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { WorkerClient } from "./worker-client.mjs";
@@ -54,9 +54,25 @@ test(
         }),
         /language/,
       );
+      const destination = join(data, "downloads");
+      const appSettings = { ...settings, browser: "app", destination };
+      mkdirSync(destination);
+      await client.call("save_settings", { settings: appSettings });
+      rmSync(destination, { recursive: true });
       await client.call("save_settings", {
-        settings: { ...settings, browser: "app", destination: data },
+        settings: { ...appSettings, browser: "opera" },
       });
+      assert.deepEqual(await client.call("get_settings"), {
+        ...appSettings,
+        browser: "opera",
+      });
+      await assert.rejects(
+        client.call("save_settings", {
+          settings: { ...appSettings, destination: join(data, "missing") },
+        }),
+        /Choose an existing destination folder/,
+      );
+      await client.call("save_settings", { settings: appSettings });
       for (let i = 0; i < 2; i++)
         await assert.rejects(
           client.call("analyze", { url: "https://youtu.be/I2xDZlpInik" }),

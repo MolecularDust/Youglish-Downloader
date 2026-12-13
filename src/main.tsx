@@ -371,6 +371,7 @@ function App() {
         candidateRef.current = "";
         matchRequest.current++;
         setCandidate("");
+        setPlayerError("");
         setVideo(null);
         setMatches([]);
         selectionGeneration.current++;
@@ -808,6 +809,11 @@ function App() {
               </div>
             )}
           </div>
+          {playerError && (
+            <div className="notice error" role="status">
+              {playerError}
+            </div>
+          )}
           {candidate && (
             <div className="external-video-actions">
               <button
@@ -827,6 +833,7 @@ function App() {
                 {t("Play in app window ↗")}
               </button>
               <button
+                className={playerError ? "primary" : undefined}
                 onClick={() =>
                   act(() =>
                     invoke("open_youtube", {
@@ -850,7 +857,6 @@ function App() {
               </button>
             </div>
           )}
-          {playerError && <div className="notice error">{playerError}</div>}
           <div className="trim">
             <fieldset className="trim-details" disabled={!candidate}>
               <fieldset className="clip-controls" disabled={!video || busy}>
