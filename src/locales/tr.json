@@ -129,6 +129,7 @@
   "No YouGlish results found.": "YouGlish'te sonuç bulunamadı.",
   "No audio": "Ses yok",
   "No subtitle match. Timings were not changed; edit the phrase or set In/Out manually.": "Altyazıda eşleşme yok. Zamanlamalar değiştirilmedi; ifadeyi düzenleyin veya giriş ve çıkışı elle ayarlayın.",
+  "The caption shown by YouGlish can differ from YouTube’s subtitles. Try a shorter part of the phrase in the File name field, then click Look Up again.": "YouGlish’in gösterdiği metin, YouTube altyazısından farklı olabilir. Dosya adı alanına ifadenin daha kısa bir bölümünü yazıp tekrar Ara’ya tıklayın.",
   "No supplied or original automatic captions in this language. Translations are not used.": "Bu dilde yüklenmiş ya da özgün otomatik altyazı yok. Çeviriler kullanılmaz.",
   "None": "Yok",
   "Oman": "Umman",

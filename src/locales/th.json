@@ -129,6 +129,7 @@
   "No YouGlish results found.": "ไม่พบผลลัพธ์จาก YouGlish",
   "No audio": "ไม่มีเสียง",
   "No subtitle match. Timings were not changed; edit the phrase or set In/Out manually.": "ไม่พบคำบรรยายที่ตรงกัน ไม่ได้เปลี่ยนช่วงเวลา แก้ไขวลี หรือตั้งจุดเริ่ม/จุดสิ้นสุดเอง",
+  "The caption shown by YouGlish can differ from YouTube’s subtitles. Try a shorter part of the phrase in the File name field, then click Look Up again.": "ข้อความที่ YouGlish แสดงอาจต่างจากคำบรรยายของ YouTube ลองพิมพ์เพียงส่วนสั้น ๆ ของวลีในช่องชื่อไฟล์ แล้วค้นหาอีกครั้ง",
   "No supplied or original automatic captions in this language. Translations are not used.": "ไม่มีทั้งคำบรรยายที่อัปโหลดและคำบรรยายอัตโนมัติต้นฉบับในภาษานี้ จะไม่ใช้คำบรรยายที่แปลมา",
   "None": "ไม่มี",
   "Oman": "โอมาน",

@@ -129,6 +129,7 @@
   "No YouGlish results found.": "YouGlish で結果が見つかりませんでした。",
   "No audio": "音声なし",
   "No subtitle match. Timings were not changed; edit the phrase or set In/Out manually.": "字幕に一致がありません。タイミングは変更していません。フレーズを編集するか、開始/終了を手動で設定してください。",
+  "The caption shown by YouGlish can differ from YouTube’s subtitles. Try a shorter part of the phrase in the File name field, then click Look Up again.": "YouGlish に表示される字幕は YouTube の字幕と異なる場合があります。ファイル名欄にフレーズの短い一部分を入力し、もう一度検索してください。",
   "No supplied or original automatic captions in this language. Translations are not used.": "この言語には投稿された字幕もオリジナルの自動字幕もありません。翻訳は使用しません。",
   "None": "なし",
   "Oman": "オマーン",

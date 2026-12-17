@@ -152,6 +152,7 @@ function App() {
     [matchChosen, setMatchChosen] = useState(false),
     [pickerOpen, setPickerOpen] = useState(false),
     [matchStatus, setMatchStatus] = useState(""),
+    [lookupMiss, setLookupMiss] = useState(false),
     [fileName, setFileName] = useState(""),
     [fileNameEditing, setFileNameEditing] = useState(false),
     [fileNameEdited, setFileNameEdited] = useState(false),
@@ -240,6 +241,7 @@ function App() {
     try {
       setError("");
       setNameFix(null);
+      setLookupMiss(false);
       await fn();
     } catch (e) {
       setError(String(e));
@@ -524,21 +526,7 @@ function App() {
       try {
         let cached = captionCache.current.get(cacheKey);
         if (!cached) {
-          const { video: v, track } = await fetchCaptionTrack(
-            id,
-            code,
-            cacheKey,
-          );
-          if (request === matchRequest.current && id === candidateRef.current) {
-            setVideo(v);
-            if (!video || video.id !== id) {
-              setStart(0);
-              setEnd(v.duration);
-              setResetVersion((n) => n + 1);
-            }
-            setResolution(defaultHeight(v.formats.map((f) => f.height ?? 0)));
-          }
-          cached = { video: v, track };
+          cached = await fetchCaptionTrack(id, code, cacheKey);
         }
         if (request !== matchRequest.current || id !== candidateRef.current)
           return;
@@ -560,12 +548,14 @@ function App() {
             }),
           );
           setPickerOpen(true);
-        } else
+        } else {
+          setLookupMiss(true);
           setMatchStatus(
             t(
               "No subtitle match. Timings were not changed; edit the phrase or set In/Out manually.",
             ),
           );
+        }
         if (found.length === 1)
           setMatchStatus(
             t(
@@ -1575,11 +1565,19 @@ function App() {
           </section>
         </div>
       )}
-      {error && (
+      {(error || lookupMiss) && (
         <ErrorPopup
-          message={error}
+          title={lookupMiss ? t("Look Up") : undefined}
+          message={
+            lookupMiss
+              ? t(
+                  "The caption shown by YouGlish can differ from YouTube’s subtitles. Try a shorter part of the phrase in the File name field, then click Look Up again.",
+                )
+              : error
+          }
           nameFix={nameFix}
           onClose={() => {
+            setLookupMiss(false);
             setError("");
             setNameFix(null);
           }}
@@ -1883,11 +1881,13 @@ initLanguage().finally(() =>
 );
 
 function ErrorPopup({
+  title,
   message,
   nameFix,
   onClose,
   onFix,
 }: {
+  title?: string;
   message: string;
   nameFix: { original: string; proposed: string } | null;
   onClose: () => void;
@@ -1909,7 +1909,7 @@ function ErrorPopup({
       }}
     >
       <h2 id="error-title">
-        {nameFix ? t("Fix file name") : t("Something went wrong")}
+        {title ?? (nameFix ? t("Fix file name") : t("Something went wrong"))}
       </h2>
       <p id="error-message">{tb(message)}</p>
       {nameFix && (

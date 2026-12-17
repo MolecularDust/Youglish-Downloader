@@ -129,6 +129,7 @@
   "No YouGlish results found.": "未在 YouGlish 中找到结果。",
   "No audio": "无音频",
   "No subtitle match. Timings were not changed; edit the phrase or set In/Out manually.": "没有匹配的字幕。时间点未更改；请修改短语，或手动设置起点/终点。",
+  "The caption shown by YouGlish can differ from YouTube’s subtitles. Try a shorter part of the phrase in the File name field, then click Look Up again.": "YouGlish 显示的文字可能与 YouTube 字幕不同。请在文件名栏输入短语的一小部分，然后再次点击查找。",
   "No supplied or original automatic captions in this language. Translations are not used.": "此语言既没有上传的字幕，也没有原始自动字幕。不会使用翻译字幕。",
   "None": "无",
   "Oman": "阿曼",
