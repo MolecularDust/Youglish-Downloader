@@ -129,6 +129,7 @@
   "No YouGlish results found.": "Результатов в YouGlish не найдено.",
   "No audio": "Без звука",
   "No subtitle match. Timings were not changed; edit the phrase or set In/Out manually.": "В субтитрах совпадений нет. Тайминги не менялись; измените фразу или задайте начало и конец вручную.",
+  "The caption shown by YouGlish can differ from YouTube’s subtitles. Try a shorter part of the phrase in the File name field, then click Look Up again.": "Текст в YouGlish может отличаться от субтитров YouTube. Введите более короткий отрывок фразы в поле имени файла и повторите поиск.",
   "No supplied or original automatic captions in this language. Translations are not used.": "На этом языке нет ни загруженных, ни оригинальных автоматических субтитров. Переводы не используются.",
   "None": "Нет",
   "Oman": "Оман",

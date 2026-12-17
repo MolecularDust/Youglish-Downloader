@@ -129,6 +129,7 @@
   "No YouGlish results found.": "YouGlish에서 결과를 찾지 못했습니다.",
   "No audio": "오디오 없음",
   "No subtitle match. Timings were not changed; edit the phrase or set In/Out manually.": "일치하는 자막이 없습니다. 타이밍은 바뀌지 않았습니다. 문구를 수정하거나 시작/끝을 직접 설정하세요.",
+  "The caption shown by YouGlish can differ from YouTube’s subtitles. Try a shorter part of the phrase in the File name field, then click Look Up again.": "YouGlish에 표시되는 문구는 YouTube 자막과 다를 수 있습니다. 파일 이름 입력란에 문구의 짧은 일부를 입력한 다음 다시 검색하세요.",
   "No supplied or original automatic captions in this language. Translations are not used.": "이 언어에는 업로드된 자막도 원본 자동 자막도 없습니다. 번역본은 사용하지 않습니다.",
   "None": "없음",
   "Oman": "오만",

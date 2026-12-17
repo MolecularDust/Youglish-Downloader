@@ -129,6 +129,7 @@
   "No YouGlish results found.": "Không tìm thấy kết quả nào trên YouGlish.",
   "No audio": "Không có âm thanh",
   "No subtitle match. Timings were not changed; edit the phrase or set In/Out manually.": "Không có phụ đề khớp. Mốc thời gian không thay đổi; hãy sửa cụm từ hoặc tự đặt điểm bắt đầu/kết thúc.",
+  "The caption shown by YouGlish can differ from YouTube’s subtitles. Try a shorter part of the phrase in the File name field, then click Look Up again.": "Phụ đề hiển thị trên YouGlish có thể khác phụ đề của YouTube. Hãy nhập một phần ngắn hơn của cụm từ vào ô tên tệp rồi tra cứu lại.",
   "No supplied or original automatic captions in this language. Translations are not used.": "Không có phụ đề do người đăng tải hay phụ đề tự động gốc bằng ngôn ngữ này. Bản dịch không được dùng.",
   "None": "Không có",
   "Oman": "Oman",
