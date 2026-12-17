@@ -12,6 +12,7 @@ import {
 import { join, dirname, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { existsSync, mkdirSync } from "node:fs";
+import { shellRevealPath } from "./reveal.mjs";
 import { WorkerClient } from "./worker-client.mjs";
 import { AccountWindow } from "./account-window.mjs";
 import { commands, trustedSender, sessionSnapshot } from "./security.mjs";
@@ -180,7 +181,9 @@ async function start() {
       case "open_youtube":
         return shell.openExternal(await worker.call("normalize_url", args));
       case "reveal":
-        shell.showItemInFolder(await worker.call("completed_path", args));
+        shell.showItemInFolder(
+          shellRevealPath(await worker.call("completed_path", args)),
+        );
         return;
       case "youtube_sign_in_window":
         sessionWindow("https://accounts.google.com/");
