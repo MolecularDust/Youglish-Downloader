@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: windows-installers-${{ github.ref }}
@@ -33,10 +34,12 @@ jobs:
             arch: x64
             rust-host: x86_64-pc-windows-msvc
             pe-machine: "0x8664"
+            previous-setup-sha256: 3d36ab0f391e3117e71b82857f6b4f1aa3828c026bc7f21a287c9ca6eb4a7011
           - os: windows-11-arm
             arch: arm64
             rust-host: aarch64-pc-windows-msvc
             pe-machine: "0xAA64"
+            previous-setup-sha256: e149ef4e18752c0a9f4ebb913e6a26f596e0eba6e0621a47436b1901e7d23db3
     runs-on: ${{ matrix.os }}
     env:
       TARGET_ARCH: ${{ matrix.arch }}
@@ -63,7 +66,43 @@ jobs:
           $rust
 
       - run: npm ci
-      - run: node scripts/install-tools.mjs
+      - name: Download pinned media tools
+        id: media
+        continue-on-error: true
+        run: node scripts/install-tools.mjs
+
+      # BtbN retains dated archives for a limited time. Recover these exact pinned tools
+      # from the verified 0.3.3 build if its upstream archive has been retired.
+      - uses: actions/download-artifact@v4
+        if: steps.media.outcome == 'failure'
+        with:
+          name: windows-${{ matrix.arch }}-setup
+          run-id: 47657217817
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/previous-windows-setup
+
+      - name: Recover pinned media tools from the previous build
+        if: steps.media.outcome == 'failure'
+        env:
+          PREVIOUS_SETUP_SHA256: ${{ matrix.previous-setup-sha256 }}
+        run: |
+          $setups = @(Get-ChildItem "$env:RUNNER_TEMP/previous-windows-setup" -File -Filter '*.exe')
+          if ($setups.Count -ne 1 -or (Get-FileHash -LiteralPath $setups[0].FullName).Hash -ne $env:PREVIOUS_SETUP_SHA256) {
+            throw 'Previous setup failed checksum verification'
+          }
+          $destination = Join-Path $env:RUNNER_TEMP 'YouGlish pinned media'
+          $process = Start-Process -FilePath $setups[0].FullName -ArgumentList "/S /PORTABLE=1 /D=$destination" -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw 'Could not extract the previous setup' }
+          $suffix = if ($env:TARGET_ARCH -eq 'arm64') { '-arm64' } else { '' }
+          $manifest = Get-Content "docs/tool-manifest-windows$suffix.json" -Raw | ConvertFrom-Json
+          New-Item -ItemType Directory -Force .tools/bin | Out-Null
+          foreach ($tool in $manifest) {
+            $file = Join-Path $destination "resources/media/bin/$($tool.name).exe"
+            if ((Get-FileHash -LiteralPath $file).Hash -ne $tool.sha256) {
+              throw "Pinned checksum mismatch for $($tool.name)"
+            }
+            Copy-Item -LiteralPath $file -Destination .tools/bin
+          }
       - run: npm run prepare:sidecars
       - run: npm run package:electron
 
