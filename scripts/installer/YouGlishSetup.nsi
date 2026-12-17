@@ -44,6 +44,7 @@ SetCompressor /SOLID lzma
 !define MUI_ABORTWARNING
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${EXE}"
 
+Var RegularDir
 Var Mode
 Var RadioInstall
 Var RadioPortable
@@ -133,6 +134,16 @@ LangString SETUP_PORTABLE_TEXT ${LANG_VIETNAMESE} "Bản portable: sao chép ch�
 LangString SETUP_PORTABLE_TEXT ${LANG_SIMPCHINESE} "便携版：将程序复制到您选择的文件夹。不会在“开始”菜单或注册表中添加任何内容。"
 
 Function .onInit
+  StrCpy $RegularDir $INSTDIR
+  !ifdef PREVIOUS_EXE
+    ${If} $INSTDIR == "$LOCALAPPDATA\Programs\${INSTALL_FOLDER}"
+      ReadRegStr $2 HKCU "${UNINSTALL_KEY}" "InstallLocation"
+      ${If} $2 != ""
+      ${AndIf} ${FileExists} "$2\resources\app.asar"
+        StrCpy $RegularDir $2
+      ${EndIf}
+    ${EndIf}
+  !endif
   StrCpy $Mode "install"
   ; Silent switch for scripted installs: /S /PORTABLE=1 [/D=<folder>]
   ${GetParameters} $0
@@ -179,7 +190,7 @@ Function ModePageLeave
     StrCpy $INSTDIR "$DOCUMENTS\${APPNAME} Portable"
   ${Else}
     StrCpy $Mode "install"
-    StrCpy $INSTDIR "$LOCALAPPDATA\Programs\${INSTALL_FOLDER}"
+    StrCpy $INSTDIR $RegularDir
   ${EndIf}
 FunctionEnd
 
@@ -196,12 +207,19 @@ retry:
   ; nsExec returns 0 when tasklist finds the running program.
   nsExec::Exec 'cmd /c tasklist /FI "IMAGENAME eq ${EXE}" /NH | find /I "${EXE}" >nul'
   Pop $0
+  !ifdef PREVIOUS_EXE
+    ${If} $0 != 0
+      nsExec::Exec 'cmd /c tasklist /FI "IMAGENAME eq ${PREVIOUS_EXE}" /NH | find /I "${PREVIOUS_EXE}" >nul'
+      Pop $0
+    ${EndIf}
+  !endif
   ${If} $0 != 0
     Return
   ${EndIf}
   IfSilent fail
   MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "${APPNAME} is running. Close it, then click Retry to continue installing." IDRETRY retry
 fail:
+  SetErrorLevel 1
   Abort "${APPNAME} is still running. Close it and run this setup again."
 FunctionEnd
 
@@ -217,9 +235,24 @@ Section "Install"
     SetErrorLevel 1
     Abort "Choose a separate folder for the regular installation."
   ${EndIf}
+  !ifdef PREVIOUS_EXE
+    ${If} ${FileExists} "$INSTDIR\${EXE}"
+    ${AndIfNot} ${FileExists} "$INSTDIR\resources\app.asar"
+      SetErrorLevel 1
+      Abort "This folder contains an older installation. Choose a separate folder for a portable copy or uninstall the older copy first."
+    ${EndIf}
+  !endif
   SetOutPath "$INSTDIR"
   SetOverwrite on
+  ClearErrors
   File /r "${PAYLOAD}\*.*"
+  ${If} ${Errors}
+    SetErrorLevel 1
+    Abort "Setup could not write the application files."
+  ${EndIf}
+  !ifdef PREVIOUS_EXE
+    Delete "$INSTDIR\${PREVIOUS_EXE}"
+  !endif
 
   ${If} $Mode == "install"
     WriteUninstaller "$INSTDIR\uninstall.exe"

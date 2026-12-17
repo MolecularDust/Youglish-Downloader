@@ -77,7 +77,7 @@ jobs:
             throw "Portable installation failed with exit code $($process.ExitCode)"
           }
 
-          $app = 'YouGlish Downloader Electron.exe'
+          $app = 'YouGlish Downloader.exe'
           $worker = 'resources/worker/youglish-worker.exe'
           $media = @('yt-dlp', 'deno', 'ffmpeg', 'ffprobe')
           foreach ($binary in @($app, $worker) + @($media | ForEach-Object { "resources/media/bin/$_.exe" })) {
