@@ -1,6 +1,9 @@
 module.exports = {
   appId: "com.mike.phoneticcutter.electron",
-  productName: process.platform === "win32" ? "YouGlish Downloader" : "YouGlish Downloader Electron",
+  productName:
+    process.platform === "win32"
+      ? "YouGlish Downloader"
+      : "YouGlish Downloader Electron",
   directories: { output: "dist-electron" },
   files: [
     "dist/**/*",
