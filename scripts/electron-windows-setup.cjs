@@ -33,7 +33,7 @@ exports.default = async ({ outDir, configuration }) => {
       `/DICON=${resolve("src-tauri/icons/icon.ico")}`,
       `/DVERSION=${version}`,
       `/DEXE=${executable}`,
-      `/DINSTALL_FOLDER=${product}`,
+      "/DPREVIOUS_EXE=YouGlish Downloader Electron.exe",
       // Keep the installed-app entry used by the earlier Windows setup.
       "/DUNINSTALL_ID=06fdec85-b1c9-558a-a552-6101af0e5ca4",
       resolve("scripts/installer/YouGlishSetup.nsi"),

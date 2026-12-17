@@ -18,7 +18,11 @@ import { commands, trustedSender, sessionSnapshot } from "./security.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Separate app identity/profile during migration: never open or import the Tauri WebView profile.
-app.setName("YouGlish Downloader Electron");
+app.setName(
+  process.platform === "win32"
+    ? "YouGlish Downloader"
+    : "YouGlish Downloader Electron",
+);
 const portable =
   process.platform === "win32" &&
   existsSync(join(dirname(app.getPath("exe")), "portable.marker"));
