@@ -57,6 +57,8 @@ fn auth(c: &mut std::process::Command, s: &Settings) -> Result<(), String> {
     }
     Ok(())
 }
+const MEDIA_SOCKET_TIMEOUT_SECS: u64 = 20;
+
 /// yt-dlp command shared by lookups and downloads. Requests are not artificially delayed;
 /// the queue's cooldown spaces consecutive downloads instead.
 fn base(s: &Settings) -> Result<std::process::Command, String> {
@@ -67,7 +69,7 @@ fn base(s: &Settings) -> Result<std::process::Command, String> {
         "--no-warnings",
         "--no-check-formats",
         "--socket-timeout",
-        "20",
+        &MEDIA_SOCKET_TIMEOUT_SECS.to_string(),
         "--retries",
         "0",
         "--fragment-retries",
@@ -384,7 +386,13 @@ fn download(
             c.args(["--write-subs", "--sub-langs", &r.subtitle, "--embed-subs"]);
         }
         if let Some([a, b]) = r.section {
-            c.args(["--download-sections", &format!("*{a}-{b}")]);
+            // FFmpeg opens the media inputs itself, so yt-dlp's socket timeout does not apply.
+            c.args([
+                "--download-sections",
+                &format!("*{a}-{b}"),
+                "--downloader-args",
+                &format!("ffmpeg_i:-rw_timeout {}", MEDIA_SOCKET_TIMEOUT_SECS * 1_000_000),
+            ]);
             if r.precise {
                 c.arg("--force-keyframes-at-cuts");
                 let encoder = match r.codec.as_str() {
