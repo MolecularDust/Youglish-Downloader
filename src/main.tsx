@@ -192,6 +192,7 @@ function App() {
     candidateRef = useRef(""),
     dirtyName = useRef(false),
     captureCaption = useRef(false),
+    firstWidgetLookup = useRef(false),
     matchRequest = useRef(0);
   const selectionGeneration = useRef(0);
   const captionCache = useRef(
@@ -315,6 +316,7 @@ function App() {
         matchRequest.current++;
         dirtyName.current = false;
         captureCaption.current = true;
+        firstWidgetLookup.current = false;
         setCandidate(value);
         setPlayerError("");
         setPreviewMode(false);
@@ -363,6 +365,7 @@ function App() {
           if (caption) {
             setFileName(caption);
             captureCaption.current = false;
+            firstWidgetLookup.current = true;
           }
         }
         setFileNameEdited(true);
@@ -515,6 +518,8 @@ function App() {
         );
         return;
       }
+      const showMissPopup = firstWidgetLookup.current;
+      firstWidgetLookup.current = false;
       const request = ++matchRequest.current;
       const code = languageCodes[search?.language ?? language];
       const cacheKey = [id, code, settings.browser, settings.cookiesFile].join(
@@ -549,7 +554,7 @@ function App() {
           );
           setPickerOpen(true);
         } else {
-          setLookupMiss(true);
+          setLookupMiss(showMissPopup);
           setMatchStatus(
             t(
               "No subtitle match. Timings were not changed; edit the phrase or set In/Out manually.",
@@ -1163,6 +1168,7 @@ function App() {
                     }}
                     onChange={(e) => {
                       dirtyName.current = true;
+                      firstWidgetLookup.current = false;
                       matchRequest.current++;
                       setMatchChosen(false);
                       setFileName(e.target.value);
@@ -1584,6 +1590,7 @@ function App() {
           onFix={() => {
             if (nameFix) {
               setFileName(nameFix.proposed);
+              firstWidgetLookup.current = false;
               setFileNameEdited(true);
               dirtyName.current = true;
             }
