@@ -155,7 +155,9 @@ Function .onInit
     ${If} $INSTDIR == "$LOCALAPPDATA\Programs\${INSTALL_FOLDER}"
       StrCpy $INSTDIR "$DOCUMENTS\${APPNAME} Portable"
     ${EndIf}
-  ${EndIf}
+   ${Else}
+    StrCpy $INSTDIR $RegularDir
+ ${EndIf}
 FunctionEnd
 
 Function ModePage

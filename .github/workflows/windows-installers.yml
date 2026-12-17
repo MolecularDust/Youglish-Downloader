@@ -72,9 +72,20 @@ jobs:
           $setups = @(Get-ChildItem dist-electron -File -Filter "YouGlish-Downloader-Setup_*_Windows_$env:TARGET_ARCH.exe")
           if ($setups.Count -ne 1) { throw "Expected one Windows $env:TARGET_ARCH installer" }
           $destination = Join-Path $env:RUNNER_TEMP "YouGlish $env:TARGET_ARCH portable smoke"
+          $profile = Join-Path $destination 'Data/Electron'
+          New-Item -ItemType Directory -Path $profile | Out-Null
+          $previous = Join-Path $destination 'YouGlish Downloader Electron.exe'
+          Set-Content -LiteralPath $previous -Value 'previous executable fixture'
+          Set-Content -LiteralPath "$destination/portable.marker" -Value 'portable fixture'
+          Set-Content -LiteralPath "$profile/install-test.txt" -Value 'keep this file'
           $process = Start-Process -FilePath $setups[0].FullName -ArgumentList "/S /PORTABLE=1 /D=$destination" -Wait -PassThru
           if ($process.ExitCode -ne 0 -or !(Test-Path "$destination/portable.marker")) {
             throw "Portable installation failed with exit code $($process.ExitCode)"
+          }
+
+          if (Test-Path $previous) { throw 'Setup left the previous executable in the portable folder' }
+          if ((Get-Content -LiteralPath "$profile/install-test.txt") -ne 'keep this file') {
+            throw 'Setup changed portable user data'
           }
 
           $app = 'YouGlish Downloader.exe'
