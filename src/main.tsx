@@ -1444,84 +1444,93 @@ function App() {
               </div>
             </div>
           ) : (
-            jobs.map((j) => (
-              <article className="job" key={j.id}>
-                <div className="job-icon" aria-hidden="true">
-                  {j.state === "completed" ? (
-                    <span className="queue-checkmark">✓</span>
-                  ) : ["canceled", "failed"].includes(j.state) ? (
-                    <span className="queue-canceled">✕</span>
-                  ) : (
-                    <span
-                      className={`queue-spinner${["downloading", "merging", "processing"].includes(j.state) ? " is-spinning" : ""}`}
-                    />
-                  )}
-                </div>
-                <div className="job-body">
-                  <strong>{j.title}</strong>
-                  <div className="job-status">
-                    <span>{tb(jobProgress(j).label)}</span>
-                    <span>
-                      {[
-                        jobProgress(j).percent === null
-                          ? ""
-                          : `${jobProgress(j).percent!.toFixed(1)}%`,
-                        j.speed,
-                        j.bytes,
-                        j.eta ? `${j.eta} remaining` : "",
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </span>
+            jobs.map((j) => {
+              const stopped = j.state === "failed" || j.state === "canceled";
+              const progress = jobProgress(j);
+              return (
+                <article className="job" key={j.id}>
+                  <div className="job-icon" aria-hidden="true">
+                    {j.state === "completed" ? (
+                      <span className="queue-checkmark">✓</span>
+                    ) : stopped ? (
+                      <span className="queue-canceled">✕</span>
+                    ) : (
+                      <span
+                        className={`queue-spinner${["downloading", "merging", "processing"].includes(j.state) ? " is-spinning" : ""}`}
+                      />
+                    )}
                   </div>
-                  <progress
-                    value={jobProgress(j).percent ?? undefined}
-                    max="100"
-                  />
-                  {j.message && <p>{tb(j.message)}</p>}
-                </div>
-                <div className="job-actions">
-                  {j.state === "completed" ? (
-                    <button
-                      onClick={() => act(() => invoke("reveal", { id: j.id }))}
-                    >
-                      {t("Reveal file")}
-                    </button>
-                  ) : j.state === "failed" ? (
-                    <button
-                      onClick={() => act(() => invoke("retry", { id: j.id }))}
-                    >
-                      {t("Retry")}
-                    </button>
-                  ) : j.state === "canceled" ? null : (
-                    <>
-                      <button
-                        disabled={["queued", "cooldown"].includes(j.state)}
-                        onClick={() =>
-                          act(() =>
-                            invoke("control", {
-                              id: j.id,
-                              action: j.state === "paused" ? "resume" : "pause",
-                            }),
-                          )
-                        }
-                      >
-                        {j.state === "paused" ? t("Resume") : t("Pause")}
-                      </button>
+                  <div className="job-body">
+                    <strong>{j.title}</strong>
+                    <div className="job-status">
+                      <span>{tb(progress.label)}</span>
+                      <span>
+                        {[
+                          progress.percent === null
+                            ? ""
+                            : `${progress.percent.toFixed(1)}%`,
+                          stopped ? "" : j.speed,
+                          j.bytes,
+                          !stopped && j.eta ? `${j.eta} remaining` : "",
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </span>
+                    </div>
+                    {!stopped && (
+                      <progress
+                        value={progress.percent ?? undefined}
+                        max="100"
+                      />
+                    )}
+                    {j.message && <p>{tb(j.message)}</p>}
+                  </div>
+                  <div className="job-actions">
+                    {j.state === "completed" ? (
                       <button
                         onClick={() =>
-                          act(() =>
-                            invoke("control", { id: j.id, action: "cancel" }),
-                          )
+                          act(() => invoke("reveal", { id: j.id }))
                         }
                       >
-                        {t("Cancel")}
+                        {t("Reveal file")}
                       </button>
-                    </>
-                  )}
-                </div>
-              </article>
-            ))
+                    ) : j.state === "failed" ? (
+                      <button
+                        onClick={() => act(() => invoke("retry", { id: j.id }))}
+                      >
+                        {t("Retry")}
+                      </button>
+                    ) : j.state === "canceled" ? null : (
+                      <>
+                        <button
+                          disabled={["queued", "cooldown"].includes(j.state)}
+                          onClick={() =>
+                            act(() =>
+                              invoke("control", {
+                                id: j.id,
+                                action:
+                                  j.state === "paused" ? "resume" : "pause",
+                              }),
+                            )
+                          }
+                        >
+                          {j.state === "paused" ? t("Resume") : t("Pause")}
+                        </button>
+                        <button
+                          onClick={() =>
+                            act(() =>
+                              invoke("control", { id: j.id, action: "cancel" }),
+                            )
+                          }
+                        >
+                          {t("Cancel")}
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </article>
+              );
+            })
           )}
         </section>
         <footer>
